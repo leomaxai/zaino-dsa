@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Il baricentro</title>
+<link rel="stylesheet" href="geo.css">
+<div class="pg">
+  <div class="pill">GEOMETRIA &nbsp;•&nbsp; I TRIANGOLI · PUNTI NOTEVOLI</div>
+  <div class="titolo"><h1>IL BARICENTRO E LE MEDIANE</h1><p>il punto dove si incontrano le 3 mediane</p></div>
+  <section class="box disegno" style="--c:#2F57A3;--cs:#2F57A3"><div id="grande"></div><div class="didascalia">Le 3 mediane si incontrano nel baricentro G</div></section>
+  <div class="colonna">
+    <section class="box" style="--c:#2F57A3;--cs:#2F57A3"><h2><span class="num">1</span>Che cos'è una mediana</h2><p>È il segmento che unisce un <b>vertice</b> al <b>punto medio</b> del lato opposto.</p><p>Il punto medio divide il lato in <b>due parti uguali</b> (i trattini uguali).</p></section>
+    <section class="box" style="--c:#2F57A3;--cs:#2F57A3"><h2><span class="num">2</span>Il baricentro (G)</h2><p>È il punto dove si incontrano le 3 mediane. È <b>sempre dentro</b> il triangolo.</p><p>Divide ogni mediana in 2 pezzi: quello verso il vertice è il <b>doppio</b> dell'altro.</p><p><b>Come si disegna:</b> misura ogni lato con il righello, trova la metà e uniscila al vertice opposto.</p></section>
+    <div class="coppia">
+      <div class="regola"><strong>LA REGOLA</strong>mediana → <b>punto medio</b> del lato opposto.</div>
+      <div class="sapevi"><strong>LO SAPEVI?</strong>Il baricentro è il <b>punto di equilibrio</b>: un triangolo di cartone sta in equilibrio su una matita messa lì!</div>
+    </div>
+  </div>
+  <div class="strip">
+    <section class="box" style="--c:#C8553D;--cs:#A33A26"><div class="linea">le 3 <b>altezze</b> si incontrano nel</div><div class="punto">ORTOCENTRO H</div><div class="dove">dentro, sul vertice o fuori</div></section>
+    <section class="box qui" style="--c:#2F57A3;--cs:#2F57A3"><div class="linea">le 3 <b>mediane</b> si incontrano nel</div><div class="punto">BARICENTRO G</div><div class="dove">sempre dentro</div></section>
+    <section class="box" style="--c:#1E8A5C;--cs:#1E6E49"><div class="linea">le 3 <b>bisettrici</b> si incontrano nel</div><div class="punto">INCENTRO I</div><div class="dove">sempre dentro</div></section>
+    <section class="box" style="--c:#8B3FA8;--cs:#6E2F87"><div class="linea">le 3 <b>assi</b> si incontrano nel</div><div class="punto">CIRCOCENTRO O</div><div class="dove">dentro, sul lato o fuori</div></section>
+  </div>
+  <div class="fonte">Definizioni standard della scuola media: confrontale con il quaderno. In basso trovi tutti e 4 i punti notevoli.</div>
+</div>
+<script src="geo.js"></script>
+<script>
+{
+  const P = G.P, F = "#EFE9FB", COL = "#2F57A3";
+  const A = P(60,370), B = P(500,390), C = P(330,60);
+  let s = G.tri(A,B,C,F); const Gb = G.centroid(A,B,C);
+  [[A,B,C,1],[B,C,A,2],[C,A,B,3]].forEach(([v,p,q,n]) => {{ const m = G.mid(p,q); s += G.ticks(p,m,n) + G.ticks(m,q,n) + G.seg(v,m,COL,3.5) + G.dot(m,"#2B2B2B",4.5); }});
+  const Mc = G.mid(A,B), d = G.unit(G.sub(Mc,C)), nrm = P(d.y,-d.x);
+  s += G.text(G.add(G.mid(C,Gb),G.mul(nrm,-22)),"2","#2F57A3",22) + G.text(G.add(G.mid(Gb,Mc),G.mul(nrm,-22)),"1","#2F57A3",22);
+  s += G.labels(A,B,C) + G.dot(Gb,COL,9) + G.text(G.add(Gb,P(32,12)),"G",COL,24);
+  s += G.text(G.add(Mc,P(0,26)),"punto medio","#6B6B6B",14,400);
+  document.getElementById("grande").innerHTML = G.svg(G.fit([A,B,C,G.add(Mc,P(0,34))], 34), s);
+
+}
+</script>

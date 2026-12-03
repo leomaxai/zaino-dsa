@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ripasso di geometria</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F7F2; --card:#FFFFFF; --ink:#1F3440; --soft:#4F6470; --line:#CFDCD6;
+  --sea:#2A7F9E; --sun:#F2B33D; --ok:#2F8F5B; --okbg:#E3F3E9; --no:#C8553D; --nobg:#FBE9E4; --hint:#FFF4D6;
+  --fs:21px;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#14232B; --card:#1C2F38; --ink:#ECF2EE; --soft:#B4C3C9; --line:#2F4651;
+    --sea:#5DB4D3; --sun:#F2C266; --ok:#5CC28A; --okbg:#1E3B2C; --no:#EE8A73; --nobg:#40261F; --hint:#3A3320;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14232B; --card:#1C2F38; --ink:#ECF2EE; --soft:#B4C3C9; --line:#2F4651;
+  --sea:#5DB4D3; --sun:#F2C266; --ok:#5CC28A; --okbg:#1E3B2C; --no:#EE8A73; --nobg:#40261F; --hint:#3A3320;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Lexend",Verdana,"DejaVu Sans",Arial,sans-serif;
+  font-size:var(--fs);line-height:1.6;letter-spacing:.02em;word-spacing:.08em}
+main{max-width:1100px;margin:0 auto;padding:20px 18px 48px}
+h1{font-size:1.9em;line-height:1.2;margin:.3em 0 .1em;font-weight:700}
+h2{font-size:1.25em;line-height:1.3;margin:0 0 .4em;font-weight:700}
+p{margin:.4em 0 .8em}
+.lead{color:var(--soft)}
+button{font:inherit;color:inherit;letter-spacing:inherit;word-spacing:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.hidden{display:none!important}
+
+/* barra in alto */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-bottom:6px}
+.tool{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 14px;font-size:.8em}
+#voiceBox{display:inline-flex;align-items:center;gap:8px}
+#voiceSel{font:inherit;font-size:1em;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:2px 6px;max-width:11em}
+.tool[aria-pressed="true"]{border-color:var(--sea);background:color-mix(in srgb,var(--sea) 14%,var(--card))}
+
+/* la rotta: l'elemento che ricorda il viaggio */
+.voyage{position:relative;height:84px;margin:6px 0 18px}
+.voyage svg{width:100%;height:100%;overflow:visible}
+.ship{transition:transform .6s ease}
+@media (prefers-reduced-motion: reduce){.ship{transition:none}}
+
+/* argomenti */
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+/* righe di testo non troppo lunghe, anche su schermo largo */
+main p,.qcard h2,.ans span:last-child{max-width:70ch}
+.levels{display:flex;flex-direction:column;gap:8px;margin:6px 0 18px}
+.lvbtns{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:5px;align-self:flex-start}
+.lv{font-weight:600;font-size:.9em;border:0;border-radius:10px;padding:8px 20px;background:transparent;color:var(--soft)}
+.lv[aria-checked="true"]{background:var(--sea);color:var(--card)}
+.lvdesc{color:var(--soft);font-size:.85em;margin:0}
+.topic{display:flex;align-items:center;gap:16px;text-align:left;background:var(--card);border:3px solid var(--c);border-radius:18px;padding:14px 18px;min-height:76px}
+.topic .emo{font-size:1.6em;width:1.6em;text-align:center;flex:none}
+.topic .t{font-weight:600;display:block;line-height:1.3}
+.topic .s{font-size:.78em;color:var(--soft);display:block}
+.topic:hover{background:color-mix(in srgb,var(--c) 10%,var(--card))}
+
+/* domanda */
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:.85em;margin-bottom:6px}
+.tag{border-radius:999px;padding:2px 12px;background:color-mix(in srgb,var(--c) 18%,var(--card));color:var(--ink);font-weight:600}
+.qcard{background:var(--card);border:3px solid var(--c);border-radius:22px;padding:22px 22px 18px}
+.q{font-size:1.2em;font-weight:600;line-height:1.45;margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 16px;font-size:.85em}
+.btn.main{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:600;font-size:1em;padding:12px 26px}
+.answers{display:grid;gap:12px;margin:18px 0 6px}
+.ans{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:14px 16px;min-height:64px}
+.ans .k{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:.85em}
+.ans:hover:not([disabled]){border-color:var(--c)}
+.ans.right{background:var(--okbg);border-color:var(--ok)}
+.ans.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.ans.wrong{background:var(--nobg);border-color:var(--no)}
+.ans.wrong .k{background:var(--no);border-color:var(--no);color:#fff}
+.ans[disabled]{cursor:default}
+.hintbox{background:var(--hint);border-radius:14px;padding:10px 16px;margin-top:12px}
+.feedback{margin-top:16px;border-radius:16px;padding:14px 18px}
+.feedback.ok{background:var(--okbg);border-left:8px solid var(--ok)}
+.feedback.no{background:var(--nobg);border-left:8px solid var(--no)}
+.feedback .v{font-weight:700;font-size:1.1em}
+
+/* fine */
+.stars{font-size:2.6em;letter-spacing:.15em;margin:4px 0}
+.score{font-size:1.4em;font-weight:700}
+.review{display:grid;gap:12px;margin:18px 0}
+.rv{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:12px 16px}
+.rv .rq{font-weight:600}
+.rv .ra{color:var(--ok);font-weight:600}
+.small{font-size:.8em;color:var(--soft)}
+@media (max-width:520px){ :root{--fs:19px} .qcard{padding:18px 14px} main{padding:14px 12px 40px} }
+</style>
+</head>
+<body>
+<main>
+  <div class="tools">
+    <a class="tool" href="../index.html" style="margin-right:auto;text-decoration:none;font-weight:600">← Tutte le materie</a>
+    <button class="tool" id="smaller" aria-label="Testo più piccolo">A−</button>
+    <button class="tool" id="bigger" aria-label="Testo più grande">A+</button>
+    <button class="tool" id="autoread" aria-pressed="false">🔊 Leggi da solo</button>
+    <label class="tool hidden" id="voiceBox">Voce <select id="voiceSel" aria-label="Scegli la voce che legge"></select></label>
+  </div>
+
+  <!-- INIZIO -->
+  <section id="home">
+    <h1>Ripasso di geometria</h1>
+    <p class="lead">I triangoli. Scegli una mappa e rispondi alle domande. Puoi farti leggere ogni domanda con il pulsante 🔊.</p>
+    <div class="voyage" aria-hidden="true"><svg id="homeRoute" viewBox="0 0 700 84"></svg></div>
+    <div class="levels">
+      <h2>Livello</h2>
+      <div class="lvbtns" role="radiogroup" aria-label="Livello di difficoltà" id="lvbtns">
+        <button class="lv" role="radio" data-l="1">Base</button>
+        <button class="lv" role="radio" data-l="2">Medio</button>
+        <button class="lv" role="radio" data-l="3">Difficile</button>
+      </div>
+      <p class="lvdesc" id="lvdesc"></p>
+    </div>
+    <h2>Cosa vuoi ripassare?</h2>
+    <div class="topics" id="topics"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="voyage" aria-hidden="true"><svg id="route" viewBox="0 0 700 84"></svg></div>
+    <div class="meta"><span class="tag" id="qtag"></span><span id="qnum"></span></div>
+    <div class="qcard" id="qcard">
+      <p class="q" id="qtext"></p>
+      <div class="row">
+        <button class="btn" id="speakQ">🔊 Ascolta</button>
+        <button class="btn" id="hintBtn">💡 Aiutino</button>
+      </div>
+      <div class="hintbox hidden" id="hint"></div>
+      <button class="btn main hidden" id="showAns">👀 Mostra le risposte</button>
+      <div class="answers" id="answers"></div>
+      <div class="feedback hidden" id="feedback" aria-live="polite"></div>
+      <div class="row hidden" id="nextRow" style="margin-top:16px">
+        <button class="btn main" id="next">Avanti</button>
+        <button class="btn" id="speakF">🔊 Ascolta la spiegazione</button>
+      </div>
+    </div>
+    <p style="margin-top:18px"><button class="btn" id="quit">Torna alle mappe</button></p>
+  </section>
+
+  <!-- FINE -->
+  <section id="end" class="hidden">
+    <div class="voyage" aria-hidden="true"><svg id="endRoute" viewBox="0 0 700 84"></svg></div>
+    <h1 id="endTitle">Sei arrivato al traguardo!</h1>
+    <div class="stars" id="stars"></div>
+    <p class="score" id="score"></p>
+    <p id="endMsg"></p>
+    <div class="row">
+      <button class="btn main" id="retryWrong">Ripassa gli errori</button>
+      <button class="btn" id="retryAll">Rifai tutto</button>
+      <button class="btn" id="home2">Cambia argomento</button>
+    </div>
+    <div id="reviewWrap" class="hidden">
+      <h2 style="margin-top:26px">Le risposte giuste da ricordare</h2>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const TOPICS = [
+ {id:"classif", name:"Classificazione dei triangoli", sub:"Mappa 1: lati e angoli", emo:"🔺", c:"#6B4FB8"},
+ {id:"orto", name:"Ortocentro e altezze", sub:"Mappa 2", emo:"📐", c:"#C8553D"},
+ {id:"bari", name:"Baricentro e mediane", sub:"Mappa 3", emo:"⚖️", c:"#2F57A3"},
+ {id:"inc", name:"Incentro e bisettrici", sub:"Mappa 4", emo:"⭕", c:"#1E8A5C"},
+ {id:"circo", name:"Circocentro e assi", sub:"Mappa 5", emo:"🎯", c:"#8B3FA8"},
+ {id:"crit", name:"Criteri di congruenza", sub:"Mappa 6: LAL, ALA, LLL", emo:"🟰", c:"#B8650A"},
+ {id:"tutto", name:"Tutto mischiato", sub:"12 domande a sorpresa", emo:"🎲", c:"#2A7F9E"}
+];
+// [domanda, risposta giusta, sbagliata, sbagliata, aiutino, spiegazione]
+const Q = {
+ classif:[
+  ["Un triangolo con 3 lati uguali si chiama...", "equilatero", "isoscele", "scaleno", "Equi- vuol dire uguale.", "L'equilatero ha 3 lati uguali e 3 angoli di 60°."],
+  ["Un triangolo con 2 lati uguali si chiama...", "isoscele", "equilatero", "scaleno", "Ha una base diversa dagli altri due lati.", "L'isoscele ha 2 lati uguali e gli angoli alla base uguali."],
+  ["Un triangolo con 3 lati tutti diversi si chiama...", "scaleno", "isoscele", "equilatero", "Nessun lato è uguale a un altro.", "Lo scaleno ha 3 lati diversi e 3 angoli diversi."],
+  ["Un triangolo con un angolo retto si chiama...", "rettangolo", "acutangolo", "ottusangolo", "Retto vuol dire 90°.", "Il triangolo rettangolo ha un angolo di 90°."],
+  ["Un triangolo con un angolo di più di 90° si chiama...", "ottusangolo", "acutangolo", "rettangolo", "Un angolo più grande di 90° si dice ottuso.", "L'ottusangolo ha un angolo ottuso."],
+  ["Un triangolo con 3 angoli minori di 90° si chiama...", "acutangolo", "ottusangolo", "rettangolo", "Gli angoli minori di 90° si dicono acuti.", "L'acutangolo ha 3 angoli acuti."],
+  ["Quanto fa la somma dei 3 angoli di un triangolo?", "180°", "360°", "90°", "È mezzo giro.", "In ogni triangolo la somma degli angoli interni è 180°."],
+  ["Quanto misura ogni angolo di un triangolo equilatero?", "60°", "90°", "45°", "Fai 180 diviso 3.", "180° : 3 = 60°."],
+  ["Due angoli misurano 50° e 70°. Quanto misura il terzo?", "60°", "80°", "120°", "Fai 50 + 70, poi togli il risultato da 180.", "50 + 70 = 120. Poi 180 − 120 = 60°."],
+  ["Nel triangolo rettangolo, come si chiama il lato opposto all'angolo retto?", "ipotenusa", "cateto", "base", "È il lato più lungo.", "I due lati dell'angolo retto sono i cateti. Il lato opposto è l'ipotenusa."],
+  ["Un triangolo può avere due angoli retti?", "No, perché la somma supererebbe 180°", "Sì, sempre", "Sì, se è isoscele", "Quanto fa 90 + 90?", "90° + 90° = 180°: per il terzo angolo non resterebbe niente."],
+  ["Si può costruire un triangolo con lati di 2 cm, 3 cm e 8 cm?", "No: 8 è più lungo di 2 + 3", "Sì, sempre", "Sì, ed è scaleno", "Ogni lato deve essere più corto della somma degli altri due.", "2 + 3 = 5, che è meno di 8: il triangolo non si chiude."],
+  ["Un triangolo con angoli di 90°, 45° e 45° è...", "rettangolo isoscele", "acutangolo equilatero", "ottusangolo scaleno", "Ha un angolo retto e due angoli uguali.", "Ha un angolo retto (rettangolo) e due angoli uguali, quindi due lati uguali (isoscele)."]
+ ],
+ orto:[
+  ["Che cos'è l'altezza di un triangolo?", "Il segmento che parte da un vertice ed è perpendicolare al lato opposto", "Il segmento che unisce un vertice al punto medio del lato opposto", "La semiretta che divide un angolo a metà", "Pensa all'angolo retto.", "L'altezza parte da un vertice e arriva al lato opposto formando 90°."],
+  ["Quante altezze ha un triangolo?", "3", "1", "2", "Una per ogni lato.", "Ogni triangolo ha 3 altezze."],
+  ["Come si chiama il punto dove si incontrano le altezze?", "ortocentro", "baricentro", "incentro", "Orto- ricorda l'angolo retto.", "Le 3 altezze si incontrano nell'ortocentro, che si indica con H."],
+  ["In un triangolo acutangolo, l'ortocentro è...", "dentro il triangolo", "fuori dal triangolo", "su un vertice", "Tutti gli angoli sono acuti.", "Nell'acutangolo l'ortocentro è interno."],
+  ["In un triangolo rettangolo, l'ortocentro è...", "sul vertice dell'angolo retto", "a metà dell'ipotenusa", "fuori dal triangolo", "I due cateti sono già due altezze.", "I cateti sono altezze: si incontrano nel vertice dell'angolo retto."],
+  ["In un triangolo ottusangolo, l'ortocentro è...", "fuori dal triangolo", "dentro il triangolo", "a metà di un lato", "Bisogna prolungare i lati.", "Nell'ottusangolo le altezze si incontrano fuori dal triangolo."],
+  ["Quale strumento usi per disegnare un'altezza?", "la squadra", "il goniometro", "il compasso", "Ti serve un angolo retto.", "Con la squadra tracci la perpendicolare al lato."],
+  ["Con quale lettera si indica di solito l'ortocentro?", "H", "G", "I", "Non è G (baricentro) e non è I (incentro).", "L'ortocentro si indica con H."]
+ ],
+ bari:[
+  ["Che cos'è una mediana?", "Il segmento che unisce un vertice al punto medio del lato opposto", "Il segmento perpendicolare al lato opposto", "La retta perpendicolare al lato nel suo punto medio", "Mediana ricorda «metà».", "La mediana arriva nel punto medio del lato opposto."],
+  ["Che cos'è il punto medio di un lato?", "Il punto che divide il lato in due parti uguali", "Il punto più alto del triangolo", "Un vertice del triangolo", "Medio vuol dire in mezzo.", "Il punto medio divide il lato a metà."],
+  ["Come si chiama il punto dove si incontrano le mediane?", "baricentro", "ortocentro", "circocentro", "È il punto di equilibrio.", "Le 3 mediane si incontrano nel baricentro, che si indica con G."],
+  ["Il baricentro dove si trova?", "sempre dentro il triangolo", "sempre fuori dal triangolo", "sempre su un lato", "Vale per tutti i triangoli.", "Il baricentro è sempre interno."],
+  ["Il baricentro divide ogni mediana in due pezzi. Com'è il pezzo verso il vertice?", "il doppio dell'altro", "uguale all'altro", "la metà dell'altro", "Nella mappa ci sono i numeri 2 e 1.", "Il pezzo verso il vertice è il doppio di quello verso il lato."],
+  ["Perché il baricentro è speciale?", "È il punto di equilibrio del triangolo", "È il punto più lontano dai lati", "È sempre su un vertice", "Pensa a un triangolo di cartone su una matita.", "Un triangolo di cartone appoggiato sul baricentro sta in equilibrio."],
+  ["Un lato misura 8 cm. A quanti cm da un estremo segni il punto medio?", "4 cm", "2 cm", "8 cm", "Fai la metà di 8.", "8 : 2 = 4 cm."],
+  ["Con quale lettera si indica di solito il baricentro?", "G", "H", "O", "È l'iniziale di «gravità».", "Il baricentro si indica con G."]
+ ],
+ inc:[
+  ["Che cos'è una bisettrice?", "La semiretta che divide un angolo in due angoli uguali", "Il segmento che unisce un vertice al punto medio", "La retta perpendicolare a un lato", "Bi- vuol dire due.", "La bisettrice taglia l'angolo a metà."],
+  ["Come si chiama il punto dove si incontrano le bisettrici?", "incentro", "circocentro", "ortocentro", "È il centro della circonferenza disegnata dentro.", "Le 3 bisettrici si incontrano nell'incentro, che si indica con I."],
+  ["L'incentro dove si trova?", "sempre dentro il triangolo", "fuori se il triangolo è ottusangolo", "sempre su un lato", "Il nome comincia con «in».", "L'incentro è sempre interno."],
+  ["L'incentro è alla stessa distanza da...", "i 3 lati", "i 3 vertici", "i 3 punti medi", "Pensa alla circonferenza inscritta.", "L'incentro è alla stessa distanza dai lati: è il centro della circonferenza inscritta."],
+  ["Come si chiama la circonferenza che ha il centro nell'incentro?", "circonferenza inscritta", "circonferenza circoscritta", "circonferenza esterna", "È disegnata dentro il triangolo.", "La circonferenza inscritta tocca i 3 lati."],
+  ["Quale strumento usi per disegnare una bisettrice?", "il goniometro", "la squadra", "il compasso", "Devi misurare l'angolo.", "Misuri l'angolo con il goniometro e lo dividi per 2."],
+  ["Un angolo misura 70°. La bisettrice lo divide in due angoli di...", "35°", "70°", "140°", "Fai la metà di 70.", "70 : 2 = 35°."],
+  ["Con quale lettera si indica di solito l'incentro?", "I", "O", "G", "È l'iniziale di incentro.", "L'incentro si indica con I."]
+ ],
+ circo:[
+  ["Che cos'è l'asse di un lato?", "La retta perpendicolare al lato che passa per il suo punto medio", "Il segmento che unisce un vertice al punto medio", "La semiretta che divide un angolo a metà", "Perpendicolare + punto medio.", "L'asse è perpendicolare al lato e passa per il suo punto medio."],
+  ["Come si chiama il punto dove si incontrano gli assi?", "circocentro", "incentro", "baricentro", "È il centro della circonferenza che gira intorno al triangolo.", "I 3 assi si incontrano nel circocentro, che si indica con O."],
+  ["Il circocentro è alla stessa distanza da...", "i 3 vertici", "i 3 lati", "le 3 altezze", "La sua circonferenza passa per questi punti.", "Il circocentro è alla stessa distanza dai 3 vertici."],
+  ["Come si chiama la circonferenza che passa per i 3 vertici?", "circonferenza circoscritta", "circonferenza inscritta", "circonferenza mediana", "Circo- vuol dire intorno.", "La circonferenza circoscritta ha il centro nel circocentro."],
+  ["In un triangolo rettangolo, il circocentro è...", "a metà dell'ipotenusa", "sul vertice dell'angolo retto", "fuori dal triangolo", "Guarda il LO SAPEVI della mappa.", "Nel triangolo rettangolo il circocentro è il punto medio dell'ipotenusa."],
+  ["In un triangolo ottusangolo, il circocentro è...", "fuori dal triangolo", "dentro il triangolo", "sul vertice dell'angolo ottuso", "Succede come per l'ortocentro.", "Nell'ottusangolo il circocentro è esterno."],
+  ["In un triangolo acutangolo, il circocentro è...", "dentro il triangolo", "fuori dal triangolo", "a metà di un lato", "Tutti gli angoli sono acuti.", "Nell'acutangolo il circocentro è interno."],
+  ["In quale triangolo i 4 punti notevoli sono lo stesso punto?", "equilatero", "scaleno", "rettangolo", "È il triangolo più regolare.", "Nel triangolo equilatero ortocentro, baricentro, incentro e circocentro coincidono."]
+ ],
+ crit:[
+  ["Che cosa vuol dire che due triangoli sono congruenti?", "Si possono sovrapporre perfettamente", "Hanno lo stesso colore", "Hanno solo un lato uguale", "Hanno lati e angoli tutti uguali.", "Congruenti vuol dire che si sovrappongono perfettamente."],
+  ["Come si scrive «ABC è congruente ad A'B'C'»?", "ABC ≅ A'B'C'", "ABC > A'B'C'", "ABC + A'B'C'", "Si usa un uguale con l'ondina sopra.", "Il segno ≅ si legge «è congruente a»."],
+  ["Il 1° criterio di congruenza si ricorda con...", "LAL", "ALA", "LLL", "L'angolo è in mezzo.", "1° criterio: due lati e l'angolo compreso tra loro."],
+  ["Il 2° criterio di congruenza si ricorda con...", "ALA", "LAL", "LLL", "Il lato è in mezzo.", "2° criterio: un lato e i due angoli adiacenti."],
+  ["Il 3° criterio di congruenza si ricorda con...", "LLL", "LAL", "AAA", "Solo lati.", "3° criterio: tre lati uguali."],
+  ["Nel 1° criterio (LAL), dove deve essere l'angolo uguale?", "Tra i due lati uguali", "Di fronte a uno dei lati", "Dove vuoi", "È la A in mezzo a L e L.", "L'angolo deve essere compreso tra i due lati."],
+  ["Nel 2° criterio (ALA), dove sono i due angoli uguali?", "Ai due estremi del lato uguale", "Di fronte al lato uguale", "Uno dentro e uno fuori", "Toccano il lato, uno per parte.", "I due angoli sono adiacenti al lato uguale."],
+  ["Due triangoli hanno i 3 angoli uguali. Sono sicuramente congruenti?", "No: uno può essere più grande dell'altro", "Sì, sempre", "Sì, se sono rettangoli", "AAA non è un criterio.", "Con tre angoli uguali hanno la stessa forma, ma la grandezza può cambiare."],
+  ["Due triangoli hanno i lati di 3, 4 e 5 cm. Che cosa puoi dire?", "Sono congruenti per il 3° criterio", "Non si può dire niente", "Sono congruenti per il 2° criterio", "Hanno tutti e tre i lati uguali.", "Tre lati uguali: 3° criterio (LLL)."]
+ ]
+};
+
+// ---------- stato ----------
+let deck = [], idx = 0, wrong = [], answered = false, currentTopic = null, readAuto = false;
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const topicOf = id => TOPICS.find(t => t.id === id);
+
+// ---------- voce ----------
+/* Lingua della voce: "it" = italiano. Cambiala se lo studente studia in un'altra lingua (es. "en", "es", "de", "fr"). */
+const LINGUA = "it";
+const canSpeak = "speechSynthesis" in window;
+let itVoice = null;
+/* Sceglie la voce italiana: prima quella scelta nelle Impostazioni del computer, poi le voci
+   "Premium"/"Migliorata", poi quelle note per essere buone. Chi studia può cambiarla dal menu "Voce":
+   la scelta resta in memoria (voceScelta) e viene salvata con la chiave "voce-scelta". */
+let voceScelta = store.get("voce-scelta");
+function voiceScore(v){
+  const n = v.name.toLowerCase(); let p = 0;
+  if (v.default) p += 100;   // la voce scelta nelle Impostazioni del computer vince
+  if (/premium/.test(n)) p += 50;
+  if (/enhanced|migliorat|neural|natural|online/.test(n)) p += 30;
+  if (/google/.test(n)) p += 15;
+  if (/federica|emma|paola|elsa|isabella|diego|luca|alice/.test(n)) p += 10;
+  if (/compact|eloquence|grandma|grandpa|nonn/.test(n)) p -= 40;
+  if (v.lang.toLowerCase().replace("_","-") === LINGUA + "-" + LINGUA) p += 5;
+  return p;
+}
+function itVoices(){ return speechSynthesis.getVoices().filter(x => x.lang.toLowerCase().startsWith(LINGUA)).sort((a,b) => voiceScore(b) - voiceScore(a)); }
+function pickVoice(){
+  if(!canSpeak) return;
+  const list = itVoices();
+  itVoice = list.find(v => v.name === voceScelta) || list[0] || null;
+  const sel = $("voiceSel");
+  sel.innerHTML = list.map(v => `<option value="${v.name.replace(/"/g,"&quot;")}">${v.name.replace(/\s*\(.*\)\s*$/, "") + (/premium|migliorat|enhanced/i.test(v.name) ? " ★" : "")}</option>`).join("");
+  if (itVoice) sel.value = itVoice.name;
+  $("voiceBox").classList.toggle("hidden", list.length < 2);
+}
+if (canSpeak){
+  pickVoice(); speechSynthesis.onvoiceschanged = pickVoice;
+  $("voiceSel").onchange = e => { itVoice = itVoices().find(v => v.name === e.target.value) || itVoice; voceScelta = itVoice && itVoice.name; store.set("voce-scelta", voceScelta); speak("Ciao! Ti leggo io le domande di storia."); };
+}
+/* La voce legge un pezzo alla volta: si ferma dopo ogni virgola (pausa corta)
+   e dopo ogni punto, punto e virgola, due punti, ! e ? (pausa lunga). */
+const PAUSA_VIRGOLA = 250, PAUSA_PUNTO = 650;
+let speakRun = 0, speakQueue = [];
+function speakPieces(text){
+  const out = [];
+  String(text).replace(/\s+/g, " ").trim().split(/(?<=[.!?;:…])\s+/).forEach(frase =>
+    frase.split(/(?<=,)\s+/).forEach((pezzo, i, all) => {
+      if (pezzo.trim()) out.push({ t: pezzo.trim(), pausa: i < all.length - 1 ? PAUSA_VIRGOLA : PAUSA_PUNTO });
+    }));
+  return out;
+}
+function speak(text){
+  if(!canSpeak) return;
+  speechSynthesis.cancel();
+  const run = ++speakRun;
+  speakQueue = speakPieces(text).map(p => {
+    const u = new SpeechSynthesisUtterance(p.t); u.rate = .85; if (itVoice) { u.voice = itVoice; u.lang = itVoice.lang; } else u.lang = LINGUA;
+    return { u, pausa: p.pausa };
+  });
+  let k = 0;
+  const next = () => {
+    if (run !== speakRun || k >= speakQueue.length) return;
+    const item = speakQueue[k++];
+    let done = false;
+    const go = () => { if (done) return; done = true; setTimeout(next, item.pausa); };
+    item.u.onend = go; item.u.onerror = go;
+    speechSynthesis.speak(item.u);
+  };
+  next();
+}
+function stopSpeak(){ speakRun++; if (canSpeak) speechSynthesis.cancel(); }
+if(!canSpeak){ ["speakQ","speakF","autoread","voiceBox"].forEach(id => $(id).classList.add("hidden")); }
+
+// ---------- impostazioni ----------
+let fs = store.get("fs") || 21;
+function applyFs(){ document.documentElement.style.setProperty("--fs", fs + "px"); }
+applyFs();
+$("bigger").onclick = () => { fs = Math.min(fs+2, 31); applyFs(); store.set("fs", fs); };
+$("smaller").onclick = () => { fs = Math.max(fs-2, 17); applyFs(); store.set("fs", fs); };
+readAuto = !!store.get("autoread"); $("autoread").setAttribute("aria-pressed", readAuto);
+$("autoread").onclick = () => { readAuto = !readAuto; $("autoread").setAttribute("aria-pressed", readAuto); store.set("autoread", readAuto); };
+
+// ---------- il percorso con il triangolo ----------
+function drawRoute(svg, total, done, marks){
+  const x0 = 36, x1 = 664, y = 52;
+  const n = Math.max(total, 1);
+  const px = i => x0 + (x1 - x0) * (i / n);
+  let s = `<path d="M${x0} ${y} C ${x0+150} ${y-22}, ${x1-330} ${y+22}, ${x1-160} ${y-4} S ${x1-40} ${y-14}, ${x1} ${y}" fill="none" stroke="var(--sea)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+  s += `<g transform="translate(${x1} ${y})"><circle r="14" fill="var(--sun)"/><path d="M-6 4 L0 -8 L6 4 Z" fill="var(--ink)"/></g>`;
+  for (let i = 0; i < done; i++){
+    const m = marks[i];
+    const cx = px(i+1) - (x1-x0)/(2*n);
+    s += m ? `<text x="${cx}" y="${y+30}" text-anchor="middle" font-size="18">⭐</text>` : `<circle cx="${cx}" cy="${y+24}" r="4" fill="var(--soft)"/>`;
+  }
+  const sx = px(done) - 18;
+  s += `<g class="ship" style="transform:translate(${sx}px, ${y-34}px)">
+    <path d="M4 34 L22 2 L40 34 Z" fill="#B9A6F5" stroke="#6B4FB8" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="22" cy="23" r="3.5" fill="#6B4FB8"/></g>`;
+  svg.innerHTML = s;
+}
+
+// ---------- schermate ----------
+function show(id){ ["home","quiz","end"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+/* Livello: 1 Base = 2 risposte e aiutino; 2 Medio = 3 risposte e aiutino;
+   3 Difficile = 3 risposte, niente aiutino, prima si pensa e poi si guardano le risposte. */
+const LVNAME = {1:"Base", 2:"Medio", 3:"Difficile"};
+const LVDESC = {1:"2 risposte tra cui scegliere, con l'aiutino 💡.", 2:"3 risposte tra cui scegliere, con l'aiutino 💡.", 3:"3 risposte, senza aiutino. Prima pensa tu la risposta, poi premi «Mostra le risposte»."};
+let LV = [1,2,3].includes(store.get("livello")) ? store.get("livello") : 2;
+function renderLevels(){
+  document.querySelectorAll(".lv").forEach(b => b.setAttribute("aria-checked", String(+b.dataset.l === LV)));
+  $("lvdesc").textContent = LVDESC[LV];
+}
+document.querySelectorAll(".lv").forEach(b => b.onclick = () => { LV = +b.dataset.l; store.set("livello", LV); renderLevels(); renderHome(); });
+const chiaveRecord = id => "best_" + id + (LV === 2 ? "" : "_lv" + LV);
+
+function renderHome(){
+  drawRoute($("homeRoute"), 6, 0, []);
+  renderLevels();
+  $("topics").innerHTML = TOPICS.map(t => {
+    const best = store.get(chiaveRecord(t.id));
+    const count = t.id === "tutto" ? 12 : Q[t.id].length;
+    const rec = best ? ` · Record: ${best}/${count}` : "";
+    return `<button class="topic" style="--c:${t.c}" data-id="${t.id}"><span class="emo" aria-hidden="true">${t.emo}</span><span><span class="t">${t.name}</span><span class="s">${t.sub} · ${count} domande${rec}</span></span></button>`;
+  }).join("");
+  document.querySelectorAll(".topic").forEach(b => b.onclick = () => start(b.dataset.id));
+  show("home");
+}
+
+function build(topicId){
+  if (topicId === "tutto"){
+    const all = [];
+    Object.keys(Q).forEach(k => Q[k].forEach(q => all.push({t:k, q})));
+    return shuffle(all).slice(0, 12);
+  }
+  return shuffle(Q[topicId].map(q => ({t:topicId, q})));
+}
+
+function start(topicId, customDeck){
+  currentTopic = topicId;
+  deck = customDeck || build(topicId);
+  idx = 0; wrong = []; marks = [];
+  show("quiz"); renderQ();
+}
+let marks = [];
+
+function renderQ(){
+  answered = false;
+  const item = deck[idx], q = item.q, t = topicOf(item.t);
+  $("qcard").style.setProperty("--c", t.c);
+  $("qtag").style.setProperty("--c", t.c);
+  $("qtag").textContent = t.emo + " " + t.name;
+  $("qnum").textContent = `Domanda ${idx+1} di ${deck.length} · ${LVNAME[LV]}`;
+  $("qtext").textContent = q[0];
+  $("hint").textContent = "💡 " + q[4]; $("hint").classList.add("hidden");
+  $("hintBtn").classList.toggle("hidden", LV === 3);
+  $("feedback").className = "feedback hidden"; $("nextRow").classList.add("hidden");
+  const sbagliate = shuffle([{txt:q[2], ok:false},{txt:q[3], ok:false}]).slice(0, LV === 1 ? 1 : 2);
+  const opts = shuffle([{txt:q[1], ok:true}, ...sbagliate]);
+  $("answers").innerHTML = opts.map((o,i) => `<button class="ans" data-ok="${o.ok}"><span class="k">${"ABC"[i]}</span><span>${o.txt}</span></button>`).join("");
+  document.querySelectorAll(".ans").forEach(b => b.onclick = () => choose(b));
+  drawRoute($("route"), deck.length, idx, marks);
+  const nascondi = LV === 3;
+  $("answers").classList.toggle("hidden", nascondi);
+  $("showAns").classList.toggle("hidden", !nascondi);
+  if (nascondi){
+    $("showAns").onclick = () => {
+      $("showAns").classList.add("hidden"); $("answers").classList.remove("hidden");
+      if (readAuto) speak(readQ("", opts.map(o => o.txt)));
+      document.querySelector(".ans").focus({preventScroll:true});
+    };
+    if (readAuto) speak(q[0]);
+    setTimeout(() => $("showAns").focus({preventScroll:true}), 50);
+    return;
+  }
+  if (readAuto) speak(readQ(q[0], opts.map(o => o.txt)));
+  setTimeout(() => $("qtext").focus && document.querySelector(".ans").focus({preventScroll:true}), 50);
+}
+
+function choose(btn){
+  if (answered) return; answered = true;
+  const item = deck[idx], q = item.q, ok = btn.dataset.ok === "true";
+  document.querySelectorAll(".ans").forEach(b => { b.disabled = true; if (b.dataset.ok === "true") b.classList.add("right"); });
+  if (!ok){ btn.classList.add("wrong"); wrong.push(item); }
+  marks.push(ok);
+  $("hintBtn").classList.add("hidden");
+  const fb = $("feedback");
+  fb.className = "feedback " + (ok ? "ok" : "no");
+  fb.innerHTML = ok
+    ? `<div class="v">Giusto! ⭐</div><div>${q[5]}</div>`
+    : `<div class="v">Non proprio.</div><div>La risposta giusta è: <strong>${q[1]}</strong>.</div><div>${q[5]}</div>`;
+  $("nextRow").classList.remove("hidden");
+  $("next").textContent = idx === deck.length - 1 ? "Vedi il risultato" : "Avanti";
+  drawRoute($("route"), deck.length, idx+1, marks);
+  if (readAuto) speak((ok ? "Giusto! " : "Non proprio. La risposta giusta è: " + q[1] + ". ") + q[5]);
+  $("next").focus({preventScroll:true});
+}
+
+function next(){
+  stopSpeak();
+  if (idx < deck.length - 1){ idx++; renderQ(); } else finish();
+}
+
+function finish(){
+  const total = deck.length, good = total - wrong.length, pct = good / total;
+  const n = pct >= .9 ? 3 : pct >= .6 ? 2 : 1;
+  $("stars").textContent = "⭐".repeat(n) + "☆".repeat(3 - n);
+  $("score").textContent = `${good} risposte giuste su ${total}`;
+  $("endTitle").textContent = pct === 1 ? "Perfetto! Sei arrivato al traguardo!" : "Sei arrivato al traguardo!";
+  $("endMsg").textContent = pct === 1 ? "Non hai sbagliato niente. Bravissimo!" :
+    pct >= .6 ? "Ottimo lavoro! Ripassa le poche risposte qui sotto." : "Buon inizio! Rileggi la mappa e prova a ripassare gli errori.";
+  drawRoute($("endRoute"), total, total, marks);
+  $("retryWrong").classList.toggle("hidden", wrong.length === 0);
+  $("reviewWrap").classList.toggle("hidden", wrong.length === 0);
+  $("review").innerHTML = wrong.map(it => { const t = topicOf(it.t); return `<div class="rv" style="--c:${t.c}"><div class="rq">${it.q[0]}</div><div class="ra">✔ ${it.q[1]}</div><div class="small">${it.q[5]}</div></div>`; }).join("");
+  if (currentTopic && !wrongMode){
+    const prev = store.get(chiaveRecord(currentTopic)) || 0;
+    if (good > prev) store.set(chiaveRecord(currentTopic), good);
+  }
+  show("end");
+}
+let wrongMode = false;
+
+$("speakQ").onclick = () => { const q = deck[idx].q; if (!$("showAns").classList.contains("hidden")) { speak(q[0]); return; } const opts = [...document.querySelectorAll(".ans span:last-child")].map(s => s.textContent); speak(readQ(q[0], opts)); };
+function readQ(dom, opts){
+  const fine = t => /[.!?]$/.test(t.trim()) ? t.trim() : t.trim() + ".";
+  return (dom ? fine(dom) + " " : "") + opts.map((o, i) => "Risposta " + "ABC"[i] + ". " + fine(o)).join(" ");
+}
+$("speakF").onclick = () => speak($("feedback").innerText);
+$("hintBtn").onclick = () => { $("hint").classList.remove("hidden"); if (readAuto) speak(deck[idx].q[4]); };
+$("next").onclick = next;
+$("quit").onclick = () => { stopSpeak(); renderHome(); };
+$("home2").onclick = renderHome;
+$("retryAll").onclick = () => { wrongMode = false; start(currentTopic); };
+$("retryWrong").onclick = () => { const w = shuffle(wrong); wrongMode = true; start(currentTopic, w); };
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const k = e.key.toLowerCase(), map = {"1":0,"2":1,"3":2,"a":0,"b":1,"c":2};
+  if (!answered && k in map && !$("answers").classList.contains("hidden")){ const b = document.querySelectorAll(".ans")[map[k]]; if (b) b.click(); }
+});
+// quando si sceglie un argomento dalla home si esce dalla modalità errori
+const _start = start; start = function(id, d){ if (!d) wrongMode = false; _start(id, d); };
+renderHome();
+</script>
+</body>
+</html>

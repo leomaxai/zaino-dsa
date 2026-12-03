@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>L'ortocentro</title>
+<link rel="stylesheet" href="geo.css">
+<div class="pg">
+  <div class="pill">GEOMETRIA &nbsp;•&nbsp; I TRIANGOLI · PUNTI NOTEVOLI</div>
+  <div class="titolo"><h1>L'ORTOCENTRO E LE ALTEZZE</h1><p>il punto dove si incontrano le 3 altezze</p></div>
+  <section class="box disegno" style="--c:#C8553D;--cs:#A33A26"><div id="grande"></div><div class="didascalia">Le 3 altezze si incontrano nell'ortocentro H</div></section>
+  <div class="colonna">
+    <section class="box" style="--c:#C8553D;--cs:#A33A26"><h2><span class="num">1</span>Che cos'è un'altezza</h2><p>È il segmento che parte da un <b>vertice</b> e arriva al <b>lato opposto</b> formando un <b>angolo retto</b> (90°).</p><p>Ogni triangolo ha <b>3 altezze</b>, una per ogni lato.</p></section>
+    <section class="box" style="--c:#C8553D;--cs:#A33A26"><h2><span class="num">2</span>L'ortocentro (H)</h2><p>È il punto dove si incontrano le 3 altezze. Dove si trova?</p><div class="mini"><figure><div id="m1"></div><b>acutangolo</b>dentro</figure><figure><div id="m2"></div><b>rettangolo</b>sul vertice dell'angolo retto</figure><figure><div id="m3"></div><b>ottusangolo</b>fuori</figure></div></section>
+    <div class="coppia">
+      <div class="regola"><strong>LA REGOLA</strong>altezza = <b>perpendicolare</b> al lato. Si disegna con la <b>squadra</b>.</div>
+      <div class="sapevi"><strong>LO SAPEVI?</strong>Nel triangolo <b>equilatero</b> i 4 punti notevoli sono <b>lo stesso punto</b>!</div>
+    </div>
+  </div>
+  <div class="strip">
+    <section class="box qui" style="--c:#C8553D;--cs:#A33A26"><div class="linea">le 3 <b>altezze</b> si incontrano nel</div><div class="punto">ORTOCENTRO H</div><div class="dove">dentro, sul vertice o fuori</div></section>
+    <section class="box" style="--c:#2F57A3;--cs:#2F57A3"><div class="linea">le 3 <b>mediane</b> si incontrano nel</div><div class="punto">BARICENTRO G</div><div class="dove">sempre dentro</div></section>
+    <section class="box" style="--c:#1E8A5C;--cs:#1E6E49"><div class="linea">le 3 <b>bisettrici</b> si incontrano nel</div><div class="punto">INCENTRO I</div><div class="dove">sempre dentro</div></section>
+    <section class="box" style="--c:#8B3FA8;--cs:#6E2F87"><div class="linea">le 3 <b>assi</b> si incontrano nel</div><div class="punto">CIRCOCENTRO O</div><div class="dove">dentro, sul lato o fuori</div></section>
+  </div>
+  <div class="fonte">Definizioni standard della scuola media: confrontale con il quaderno. In basso trovi tutti e 4 i punti notevoli.</div>
+</div>
+<script src="geo.js"></script>
+<script>
+{
+  const P = G.P, F = "#EFE9FB", COL = "#C8553D";
+  const A = P(60,370), B = P(500,390), C = P(330,60);
+  let s = G.tri(A,B,C,F);
+  [[A,B,C],[B,C,A],[C,A,B]].forEach(([v,p,q]) => {{ const f = G.foot(v,p,q); s += G.seg(v,f,COL,3.5) + G.right(f,v,p,14) + G.dot(f,"#2B2B2B",4); }});
+  const H = G.ortho(A,B,C), fc = G.foot(C,A,B);
+  s += G.labels(A,B,C) + G.dot(H,COL,9) + G.text(G.add(H,P(32,10)),"H",COL,24);
+  s += G.text(G.add(G.add(C,G.mul(G.sub(H,C),.3)),P(12,0)),"altezza","#A33A26",15,700,"start");
+  document.getElementById("grande").innerHTML = G.svg(G.fit([A,B,C], 34), s);
+  // tre triangoli piccoli: dove cade il punto
+  function mini(id, a, b, c, kind){
+    const pts = [a,b,c]; let body = G.tri(a,b,c,F,"#2B2B2B",2.5), X;
+    if (kind === "orto"){
+      X = G.ortho(a,b,c); pts.push(X);
+      [[a,b,c],[b,c,a],[c,a,b]].forEach(([v,p,q]) => {
+        const f = G.foot(v,p,q); pts.push(f);
+        if (f.t < -0.01 || f.t > 1.01) body += G.seg(f.t < 0 ? p : q, f, "#2B2B2B", 1.8, "5 4");
+        if (G.dist(v,f) > 1) body += G.seg(v, f, COL, 2.5);
+        if (G.dist(v,X) > G.dist(v,f) + 1 || ((f.x-v.x)*(X.x-v.x)+(f.y-v.y)*(X.y-v.y)) < 0) body += G.seg(f, X, COL, 1.8, "5 4");
+      });
+    } else {
+      X = G.circum(a,b,c); const R = G.dist(X,a); pts.push(P(X.x-R,X.y-R), P(X.x+R,X.y+R));
+      body = G.circle(X, R, COL, 1.8, "5 4") + body;
+      [[a,b],[b,c],[c,a]].forEach(([p,q]) => { const m = G.mid(p,q); body += G.seg(m, X, COL, 2.2); });
+    }
+    body += G.dot(X, COL, 6);
+    document.getElementById(id).innerHTML = G.svg(G.fit(pts, 14), body);
+  }
+  mini("m1", P(0,100), P(140,100), P(80,0), "orto");
+  mini("m2", P(0,100), P(140,100), P(0,10), "orto");
+  mini("m3", P(0,100), P(170,100), P(30,55), "orto");
+
+}
+</script>

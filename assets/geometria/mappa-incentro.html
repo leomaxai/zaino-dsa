@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>L'incentro</title>
+<link rel="stylesheet" href="geo.css">
+<div class="pg">
+  <div class="pill">GEOMETRIA &nbsp;•&nbsp; I TRIANGOLI · PUNTI NOTEVOLI</div>
+  <div class="titolo"><h1>L'INCENTRO E LE BISETTRICI</h1><p>il punto dove si incontrano le 3 bisettrici</p></div>
+  <section class="box disegno" style="--c:#1E8A5C;--cs:#1E6E49"><div id="grande"></div><div class="didascalia">Le 3 bisettrici si incontrano nell'incentro I</div></section>
+  <div class="colonna">
+    <section class="box" style="--c:#1E8A5C;--cs:#1E6E49"><h2><span class="num">1</span>Che cos'è una bisettrice</h2><p>È la semiretta che parte da un <b>vertice</b> e divide l'<b>angolo</b> in <b>due angoli uguali</b> (gli archetti uguali).</p><p>Con il <b>goniometro</b>: misura l'angolo e dividi per 2.</p></section>
+    <section class="box" style="--c:#1E8A5C;--cs:#1E6E49"><h2><span class="num">2</span>L'incentro (I)</h2><p>È il punto dove si incontrano le 3 bisettrici. È <b>sempre dentro</b> il triangolo.</p><p>È alla <b>stessa distanza dai 3 lati</b>: è il centro della <b>circonferenza inscritta</b>, quella disegnata dentro il triangolo.</p></section>
+    <div class="coppia">
+      <div class="regola"><strong>LA REGOLA</strong>bisettrice → divide l'<b>angolo</b> a metà.</div>
+      <div class="sapevi"><strong>LO SAPEVI?</strong>La circonferenza inscritta <b>tocca</b> ogni lato del triangolo in <b>un solo punto</b>.</div>
+    </div>
+  </div>
+  <div class="strip">
+    <section class="box" style="--c:#C8553D;--cs:#A33A26"><div class="linea">le 3 <b>altezze</b> si incontrano nel</div><div class="punto">ORTOCENTRO H</div><div class="dove">dentro, sul vertice o fuori</div></section>
+    <section class="box" style="--c:#2F57A3;--cs:#2F57A3"><div class="linea">le 3 <b>mediane</b> si incontrano nel</div><div class="punto">BARICENTRO G</div><div class="dove">sempre dentro</div></section>
+    <section class="box qui" style="--c:#1E8A5C;--cs:#1E6E49"><div class="linea">le 3 <b>bisettrici</b> si incontrano nel</div><div class="punto">INCENTRO I</div><div class="dove">sempre dentro</div></section>
+    <section class="box" style="--c:#8B3FA8;--cs:#6E2F87"><div class="linea">le 3 <b>assi</b> si incontrano nel</div><div class="punto">CIRCOCENTRO O</div><div class="dove">dentro, sul lato o fuori</div></section>
+  </div>
+  <div class="fonte">Definizioni standard della scuola media: confrontale con il quaderno. In basso trovi tutti e 4 i punti notevoli.</div>
+</div>
+<script src="geo.js"></script>
+<script>
+{
+  const P = G.P, F = "#EFE9FB", COL = "#1E8A5C";
+  const A = P(60,370), B = P(500,390), C = P(330,60);
+  let s = G.tri(A,B,C,F); const I = G.incenter(A,B,C), fr = G.foot(I,A,B), r = G.dist(I,fr);
+  s += G.circle(I, r, COL, 2.5);
+  [[A,B,C,1],[B,C,A,2],[C,A,B,3]].forEach(([v,p,q,n]) => {{ const d = G.bisFoot(v,p,q); s += G.seg(v,d,COL,3.5) + G.arc(v,p,d,38,"#C2410C",n) + G.arc(v,d,q,38,"#C2410C",n); }});
+  s += G.seg(I,fr,"#2B2B2B",2,"5 4") + G.right(fr,I,B,12) + G.text(G.add(G.mid(I,fr),P(-14,0)),"r","#2B2B2B",17,700);
+  s += G.labels(A,B,C) + G.dot(I,COL,9) + G.text(G.add(I,P(30,12)),"I",COL,24);
+  document.getElementById("grande").innerHTML = G.svg(G.fit([A,B,C], 34), s);
+
+}
+</script>

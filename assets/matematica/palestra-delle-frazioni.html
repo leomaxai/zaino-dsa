@@ -1,0 +1,720 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Palestra delle Frazioni</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: una colonna calma, una domanda alla volta; numeratore sempre blu, denominatore sempre arancio */
+:root{
+  --bg:#EDF2F0; --surface:#FFFFFF; --ink:#1C2A36; --muted:#55666F; --line:#CFDBD6;
+  --num:#2456D3; --den:#C2410C; --accent:#0E6E66; --on-accent:#FFFFFF;
+  --ok:#15803D; --ok-soft:#DCF2E3; --warn:#A35A06; --warn-soft:#FBEFD9; --no-soft:#FBE3E0; --no:#B42318;
+  --cell:#E4EBE8; --font:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11171A; --surface:#1A2327; --ink:#E5EDEF; --muted:#9AACB3; --line:#2D3B41;
+  --num:#86A9FF; --den:#FB9A5A; --accent:#3CCFBF; --on-accent:#08201E;
+  --ok:#5BD98A; --ok-soft:#173326; --warn:#F5C04E; --warn-soft:#3A2E14; --no-soft:#3A1D1A; --no:#FF8A7A;
+  --cell:#26333A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11171A; --surface:#1A2327; --ink:#E5EDEF; --muted:#9AACB3; --line:#2D3B41;
+  --num:#86A9FF; --den:#FB9A5A; --accent:#3CCFBF; --on-accent:#08201E;
+  --ok:#5BD98A; --ok-soft:#173326; --warn:#F5C04E; --warn-soft:#3A2E14; --no-soft:#3A1D1A; --no:#FF8A7A;
+  --cell:#26333A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.55;font-variant-numeric:tabular-nums}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px;padding-block:28px 56px;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.3rem);font-weight:700}
+h2{font-size:1.3rem;font-weight:600}
+p{margin:0}
+.lead{color:var(--muted);max-width:60ch}
+.steps,.card p{max-width:75ch}
+.n{color:var(--num)} .d{color:var(--den)}
+/* frazione impilata */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .15em;font-weight:600}
+.fr>span{padding:0 .2em}
+.fr>.n{border-bottom:.09em solid currentColor;border-bottom-color:var(--ink)}
+.fr.sm{font-size:.95em}
+/* home */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;color:var(--muted)}
+.legend b{font-weight:600}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.topic{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.topic:hover{border-color:var(--accent)}
+.topic:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.topic .t{font-weight:600;font-size:1.1rem}
+.topic .s{color:var(--muted);font-size:.92rem}
+.topic .last{font-size:.85rem;color:var(--accent);font-weight:500;min-height:1.3em}
+.topic.mix{border-color:var(--accent);background:linear-gradient(0deg,var(--surface),var(--surface))}
+.rules{display:flex;flex-direction:column;gap:10px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.rule h3{font-size:1.02rem;font-weight:600;margin-bottom:6px}
+.rule ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.ex{margin-top:8px;font-size:1.05rem}
+.tip{border-left:4px solid var(--accent);padding:4px 0 4px 14px;color:var(--muted)}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.link{all:unset;cursor:pointer;color:var(--accent);font-weight:500}
+.link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--cell);border:2px solid var(--line)}
+.dot.cur{border-color:var(--accent)}
+.dot.solo{background:var(--ok);border-color:var(--ok)}
+.dot.aiuto{background:var(--warn);border-color:var(--warn)}
+.dot.visto{background:var(--muted);border-color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,4vw,32px);display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ask{font-size:1.05rem}
+.problem{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;font-size:clamp(1.9rem,7vw,2.6rem);padding:8px 0}
+.op{color:var(--muted);font-weight:500;padding:0 .1em}
+.word{font-size:.6em;color:var(--muted)}
+.ansbox{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.ansbox .bar{width:100%;height:4px;background:var(--ink);border-radius:2px}
+.ansbox input{width:3.2em;font:inherit;font-size:.85em;font-weight:600;text-align:center;padding:4px 2px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ansbox input.in-n{color:var(--num)} .ansbox input.in-d{color:var(--den)}
+.ansbox input:focus{outline:none;border-color:var(--accent)}
+.ansbox.solved input{border-color:var(--ok);background:var(--ok-soft)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.barrow{display:grid;grid-template-columns:3.2em 1fr;align-items:center;gap:10px;font-size:1.15rem}
+.cells{display:flex;height:30px;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.cells span{flex:1;border-right:2px solid var(--ink);background:var(--cell);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;color:var(--ink)}
+.cells span:last-child{border-right:0}
+.cells span.on{background:var(--num);color:var(--on-accent)}
+.barnote{font-size:.85rem;color:var(--muted)}
+.feedback{border-radius:12px;padding:12px 16px;font-weight:500}
+.feedback.ok{background:var(--ok-soft);color:var(--ok)}
+.feedback.no{background:var(--no-soft);color:var(--no)}
+.feedback.warn{background:var(--warn-soft);color:var(--warn)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-size:1rem;font-weight:600;border-radius:12px;padding:12px 20px;cursor:pointer;border:2px solid var(--accent);background:var(--surface);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{border-color:transparent;color:var(--muted);font-weight:500}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2em 1fr;gap:10px;align-items:start;background:var(--bg);border-radius:12px;padding:12px 14px;min-width:0}
+.steps li::before{content:counter(s);width:1.8em;height:1.8em;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem}
+.steps li>div{min-width:0;line-height:2.1}
+.steps .hi{background:var(--warn-soft);border-radius:6px;padding:0 .3em}
+details.mem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+details.mem summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.mem .rule{border:0;padding:10px 0 0}
+/* risultati */
+.score{font-size:clamp(2rem,8vw,3rem);font-weight:700}
+.reslist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.reslist li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:1.1rem}
+.tag{font-size:.8rem;font-weight:600;border-radius:99px;padding:2px 10px;margin-left:auto}
+.tag.solo{background:var(--ok-soft);color:var(--ok)}
+.tag.aiuto{background:var(--warn-soft);color:var(--warn)}
+.tag.visto{background:var(--cell);color:var(--muted)}
+.levels{display:flex;flex-direction:column;gap:8px}
+.lvbtns{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;align-self:flex-start}
+.lv{font:inherit;font-weight:600;font-size:1rem;border:0;border-radius:10px;padding:8px 18px;cursor:pointer;background:transparent;color:var(--muted)}
+.lv[aria-checked="true"]{background:var(--accent);color:var(--on-accent)}
+.lv:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.lvdesc{color:var(--muted);font-size:.95rem}
+.int{font-weight:600}
+.cells.qbar{width:100%;max-width:520px;margin-inline:auto}
+.cmpq{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border:3px dashed var(--accent);border-radius:10px;color:var(--accent);font-size:.8em;font-weight:700;margin:0 .2em}
+.ansbox input.dec{width:4.5em}
+.chwrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ch{font:inherit;font-size:1.1rem;font-weight:600;padding:12px 22px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ch:hover:not(:disabled){border-color:var(--accent)}
+.ch:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ch:disabled{cursor:default}
+.ch.wrongch{border-color:var(--no);color:var(--no);background:var(--no-soft);text-decoration:line-through}
+.ch.right{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+.mbars{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.mrow{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.mrow .cells{height:24px}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .35s ease}
+@media (prefers-reduced-motion: reduce){.pop{animation:none}}
+</style>
+
+<div class="wrap">
+  <a href="../index.html" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.85rem">← Tutte le materie</a>
+  <section id="home">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <header style="display:flex;flex-direction:column;gap:10px">
+        <h1>Palestra delle Frazioni</h1>
+        <p class="lead">Piccoli test sulle frazioni, costruiti sugli argomenti del tuo quaderno. Non c'è il tempo: vai con calma. Se ti blocchi, premi <b>Aiutami</b> e ti mostro un passo alla volta.</p>
+        <div class="legend"><span><b class="n">Blu</b> = numeratore (sopra)</span><span><b class="d">Arancio</b> = denominatore (sotto)</span></div>
+      </header>
+      <div class="levels">
+        <h2>Livello</h2>
+        <div class="lvbtns" role="radiogroup" aria-label="Livello di difficoltà" id="lvbtns">
+          <button class="lv" role="radio" data-l="1">Base</button>
+          <button class="lv" role="radio" data-l="2">Medio</button>
+          <button class="lv" role="radio" data-l="3">Difficile</button>
+        </div>
+        <p class="lvdesc" id="lvdesc"></p>
+      </div>
+      <div class="topics" id="topics"></div>
+      <h2>Le regole in breve</h2>
+      <div class="rules" id="rules"></div>
+      <p class="tip">Consiglio: fai un test al giorno fino alla verifica. Ogni volta i numeri cambiano.</p>
+    </div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="qtop"><button class="link" id="back">← Torna agli argomenti</button><div class="dots" id="dots"></div></div>
+      <div class="card">
+        <p class="eyebrow" id="qeyebrow"></p>
+        <p class="ask" id="qask"></p>
+        <div class="problem" id="problem"></div>
+        <div class="choices" id="choices" hidden></div>
+        <div class="bars" id="bars"></div>
+        <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+        <div class="actions">
+          <button class="btn primary" id="go">Controlla</button>
+          <button class="btn" id="help">Aiutami</button>
+          <button class="btn ghost" id="show">Mostra la soluzione</button>
+        </div>
+        <ol class="steps" id="steps"></ol>
+      </div>
+      <details class="mem" id="mem"><summary>Promemoria: la regola</summary><div id="memrule"></div></details>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card">
+      <p class="eyebrow" id="reyebrow"></p>
+      <div class="score" id="score"></div>
+      <p id="rmsg"></p>
+      <ul class="reslist" id="reslist"></ul>
+      <div class="actions">
+        <button class="btn primary" id="again">Rifai il test (numeri nuovi)</button>
+        <button class="btn" id="home2">Scegli un altro argomento</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const F=(n,d,c='')=>`<span class="fr ${c}"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+const FI=(n,d,c='')=>d===1?`<span class="int">${n}</span>`:F(n,d,c);
+const N=x=>`<span class="n">${x}</span>`, D=x=>`<span class="d">${x}</span>`;
+const OP=o=>`<span class="op">${o}</span>`;
+const eq=(a,b,c,d)=>a*d===b*c;
+const LVNAME={1:'Base',2:'Medio',3:'Difficile'};
+const LVDESC={1:'Numeri piccoli, esercizi come gli esempi del quaderno.',2:'Numeri più grandi, problemi con le parole e frazioni da ridurre prima.',3:'Problemi al contrario, tre frazioni insieme e qualche trabocchetto.'};
+function rf(maxD,minD=2,improper=0){let d=rnd(minD,maxD),n;do{n=Math.random()<improper?rnd(d+1,d+6):rnd(1,d-1)}while(gcd(n,d)!==1);return[n,d]}
+function showRes(n,d){return d===1?`<b>${n}</b>`:F(n,d,'sm')}
+function simpStep(n,d){
+  const g=gcd(n,d);
+  if(g===1) return d===1?`Il risultato è un numero intero: <b>${n}</b>.`:`${F(n,d,'sm')} non si può semplificare: è già il risultato!`;
+  const rn=n/g,rd=d/g;
+  return `Semplifica: ${N(n)} e ${D(d)} si possono dividere tutti e due per <span class="hi">${g}</span>. ${N(n)} : ${g} = ${N(rn)} e ${D(d)} : ${g} = ${D(rd)}. Risultato: ${showRes(rn,rd)}`;
+}
+const joinOps=(items,ops)=>items.map((x,i)=>(i?OP(ops[i-1]):'')+x).join('');
+
+function mcmStep(ud,m,lead){
+  if(ud.length===2){
+    const mult=d=>{const o=[];for(let x=d;x<=m;x+=d)o.push(x===m?`<span class="hi">${x}</span>`:x);return o.join(', ')};
+    return`${lead||'I denominatori sono diversi: prima trova il <b>m.c.m.</b> tra'} ${D(ud[0])} e ${D(ud[1])}.<br>Multipli di ${ud[0]}: ${mult(ud[0])}<br>Multipli di ${ud[1]}: ${mult(ud[1])}<br>Il primo numero comune è <b>${m}</b>`+(lead?'.':': sarà il nuovo denominatore.');
+  }
+  const big=Math.max(...ud),tries=[];
+  for(let x=big;;x+=big){const y=ud.every(d=>x%d===0);tries.push(y?`<span class="hi">${x} sì!</span>`:`${x} no`);if(y)break}
+  return`${lead||'Trova il <b>m.c.m.</b> tra'} ${ud.map(D).join(', ')}. Trucco: prova i multipli del più grande (${big}) finché trovi un numero che si divide per tutti:<br>${tries.join(' · ')}<br>Il m.c.m. è <b>${m}</b>.`;
+}
+/* ---------- somme e sottrazioni (2 o 3 frazioni) ---------- */
+function addCore(fr,ops){
+  const dens=fr.map(f=>f[1]),m=dens.reduce(lcm),ks=dens.map(d=>m/d),nums=fr.map((f,i)=>f[0]*ks[i]);
+  let r=nums[0],ok=true;
+  for(let i=1;i<nums.length;i++){r=ops[i-1]==='+'?r+nums[i]:r-nums[i];if(r<=0)ok=false}
+  const steps=[],calc=nums.map((x,i)=>(i?` ${ops[i-1]} `:'')+N(x)).join('');
+  if(dens.every(d=>d===m)){
+    steps.push(`I denominatori sono tutti uguali (${D(m)}), quindi il denominatore <b>resta ${D(m)}</b>. Non si tocca!`);
+    steps.push(`Fai il conto solo con i numeratori, da sinistra a destra: ${calc} = ${N(r)}. Ottieni ${F(r,m,'sm')}`);
+  }else{
+    steps.push(mcmStep([...new Set(dens)],m));
+    steps.push(`Trasforma ogni frazione (m.c.m. : denominatore, poi × numeratore):<br>`+fr.map(([n,d],i)=>d===m?`${F(n,d,'sm')} resta uguale`:`${m} : ${D(d)} = ${ks[i]}, poi ${ks[i]} × ${N(n)} = ${N(nums[i])} → ${F(nums[i],m,'sm')}`).join('<br>'));
+    steps.push(`Ora i denominatori sono uguali. Fai il conto con i numeratori, da sinistra a destra: ${calc} = ${N(r)}. Ottieni ${F(r,m,'sm')}`);
+  }
+  steps.push(simpStep(r,m));
+  const g=gcd(r,m)||1;
+  return{q:joinOps(fr.map(f=>F(...f)),ops),ans:[r/g,m/g],steps,ok,raw:[r,m]};
+}
+function addTrap(fr,ops){
+  if(fr.length!==2)return null;
+  const [[a,d1],[b,d2]]=fr,sn=ops[0]==='+'?a+b:a-b,sd=ops[0]==='+'?d1+d2:d1-d2;
+  return(n,d)=>{
+    if(d1===d2&&(d===d1*2))return'Attenzione: il denominatore non si somma. Resta uguale!';
+    if(d1!==d2&&sd>0&&eq(n,d,sn,sd))return'Attenzione: i denominatori non si sommano! Prima trova il m.c.m.';
+    return null};
+}
+const showBars=fr=>fr.length===2&&fr.every(([n,d])=>n<d&&d<=12)?fr:null;
+function genSame(L){
+  let fr,ops,c;
+  do{const d=L===1?rnd(3,10):rnd(6,15),t=L===3?3:2;
+     fr=Array.from({length:t},()=>[L===1?rnd(1,d-1):rnd(1,d+5),d]);
+     ops=Array.from({length:t-1},()=>pick(['+','−']));c=addCore(fr,ops);
+  }while(!c.ok||fr.some(f=>f[0]%f[1]===0));
+  return{topic:'same',kind:'frac',...c,bars:showBars(fr),trap:addTrap(fr,ops)};
+}
+const PAIRS1=[[2,3],[2,4],[3,4],[2,5],[3,6],[4,6],[2,6],[4,8],[3,9],[5,10],[2,8],[3,5],[4,5],[6,8],[2,10],[3,12],[4,12],[6,9]];
+const PAIRS2=[[6,10],[8,12],[9,12],[10,15],[12,18],[4,10],[6,15],[6,8],[6,9],[12,16],[5,6],[3,7],[4,7],[8,10],[4,14],[9,15]];
+const TRIPLES=[[2,3,4],[3,4,6],[2,5,10],[4,6,8],[3,6,8],[2,3,5],[4,5,10],[6,8,12],[3,4,12],[2,7,14],[2,3,6],[5,6,10],[2,4,5]];
+function genDiff(L){
+  let fr,ops,c;
+  do{let ds=[...(L===1?pick(PAIRS1):L===2?pick(PAIRS2):pick(TRIPLES))].sort(()=>Math.random()-.5);
+     fr=ds.map(d=>{let n;do{n=L===2&&Math.random()<.3?rnd(d+1,d+6):rnd(1,d-1)}while(gcd(n,d)!==1);return[n,d]});
+     ops=fr.slice(1).map(()=>pick(['+','−']));c=addCore(fr,ops);
+  }while(!c.ok);
+  return{topic:'diff',kind:'frac',...c,bars:showBars(fr),trap:addTrap(fr,ops)};
+}
+
+/* ---------- moltiplicazioni e divisioni (catene) ---------- */
+function chainCore(fr,ops){
+  const q=joinOps(fr.map(f=>FI(...f)),ops),steps=[];
+  let w=fr.map(f=>[...f]);
+  const intro=[];
+  if(fr.some(f=>f[1]===1))intro.push(`Ricorda: un numero intero è una frazione con denominatore 1 (per esempio ${F(fr.find(f=>f[1]===1)[0],1,'sm')}).`);
+  if(ops.includes(':')){
+    w=w.map((f,i)=>i>0&&ops[i-1]===':'?[f[1],f[0]]:f);
+    intro.push(`Dove c'è <b>:</b> cambia il segno in <b>×</b> e <b>capovolgi la frazione che viene subito dopo</b>. Diventa:<br>${w.map(f=>F(f[0],f[1],'sm')).join(' × ')}`);
+  }
+  if(intro.length)steps.push(intro.join('<br>'));
+  const nums=w.map(f=>f[0]),dens=w.map(f=>f[1]),lines=[];
+  let ch=true;
+  while(ch){ch=false;for(let i=0;i<nums.length;i++)for(let j=0;j<dens.length;j++){const g=gcd(nums[i],dens[j]);
+    if(g>1){lines.push(`${N(nums[i])} e ${D(dens[j])} si dividono per ${g}: diventano ${N(nums[i]/g)} e ${D(dens[j]/g)}`);nums[i]/=g;dens[j]/=g;ch=true}}}
+  steps.push(lines.length?`Semplifica <b>in croce</b> (un numeratore con un denominatore):<br>${lines.join('<br>')}<br>Ora hai ${nums.map((n,i)=>F(n,dens[i],'sm')).join(' × ')}`
+    :`Controlla se puoi semplificare in croce (ogni numeratore con ogni denominatore). Qui non si può: va bene così.`);
+  const rn=nums.reduce((a,b)=>a*b),rd=dens.reduce((a,b)=>a*b);
+  steps.push(`Moltiplica sopra per sopra: ${nums.map(N).join(' × ')} = ${N(rn)}<br>Moltiplica sotto per sotto: ${dens.map(D).join(' × ')} = ${D(rd)}<br>Ottieni ${FI(rn,rd,'sm')}`);
+  steps.push(simpStep(rn,rd));
+  const g=gcd(rn,rd);
+  return{q,ans:[rn/g,rd/g],steps,cancel:lines.length>0};
+}
+const CAP={1:60,2:120,3:150};
+function genMul(L){
+  const want=Math.random()<.7;let c,fr,t=0;
+  do{t++;
+    if(L===1)fr=[rf(9),rf(9,2,.3)];
+    else if(L===2)fr=Math.random()<.35?[[rnd(2,12),1],rf(15,3)].sort(()=>Math.random()-.5):[rf(15,2,.3),rf(15,2,.3)];
+    else fr=[rf(12),rf(12,2,.3),rf(12)];
+    c=chainCore(fr,fr.slice(1).map(()=>'×'));
+  }while(t<200&&(c.cancel!==want&&t<60||Math.max(...c.ans)>CAP[L]));
+  return{topic:'mul',kind:'frac',...c};
+}
+function genDiv(L){
+  let fr,ops;
+  if(L===1){fr=[rf(9),rf(9)];ops=[':']}
+  else if(L===2){const r=Math.random();fr=r<.2?[[rnd(2,12),1],rf(12,3)]:r<.35?[rf(12),[rnd(2,9),1]]:[rf(15,2,.3),rf(15,2,.3)];ops=[':']}
+  else{fr=[rf(12,2,.3),rf(12),rf(12)];ops=pick([[':','×'],['×',':'],[':',':']])}
+  const c=chainCore(fr,ops);
+  if(Math.max(...c.ans)>CAP[L])return genDiv(L);
+  let trap=null;
+  if(fr.length===2){const[[a,b],[x,y]]=fr;trap=(n,d)=>eq(n,d,a*x,b*y)?'Hai dimenticato di capovolgere la seconda frazione!':null}
+  return{topic:'div',kind:'frac',...c,trap};
+}
+
+/* ---------- frazione di un numero ---------- */
+function genOf(L){
+  if(L===3&&Math.random()<.5){
+    const d=rnd(3,12);let n;do{n=rnd(2,d-1)}while(gcd(n,d)!==1);
+    const k=rnd(2,12),tot=d*k,X=n*k;
+    return{topic:'of',kind:'int',ask:'I '+n+'/'+d+' di un numero fanno '+X+'. Qual è il numero?',
+      q:`${F(n,d)}<span class="word">di</span>{BOX}${OP('=')}<span>${X}</span>`,ans:tot,
+      steps:[`Qui devi fare <b>il contrario</b>. ${X} corrisponde a ${N(n)} parti. Trova una parte: ${X} : ${N(n)} = <b>${k}</b>`,
+        `Il numero intero è fatto di ${D(d)} parti: ${k} × ${D(d)} = <b>${tot}</b>`,
+        `Controlla: ${F(n,d,'sm')} di ${tot} → ${tot} : ${d} = ${k} → ${k} × ${n} = ${X}. Giusto! Il numero è <b>${tot}</b>.`],
+      trapInt:x=>x*d===X*n?'Hai fatto la frazione del numero, ma qui devi fare il contrario: dividi per il numeratore e moltiplica per il denominatore.':(x===X*n?'Hai moltiplicato per il numeratore: qui invece devi dividere per il numeratore.':null)};
+  }
+  const d=L===1?rnd(2,10):rnd(3,12);let n;
+  do{n=L===1?rnd(1,d-1):(Math.random()<.35?rnd(d+1,d+5):rnd(1,d-1))}while(gcd(n,d)!==1&&d>2);
+  const k=L===1?rnd(2,10):rnd(4,15),tot=d*k,r=n*k;
+  return{topic:'of',kind:'int',q:`${F(n,d)}<span class="word">di</span><span>${tot}</span>`,ans:r,bars:n<d?[[n,d,k]]:null,
+    steps:[`Dividi ${tot} in ${D(d)} parti uguali: ${tot} : ${D(d)} = <b>${k}</b>. Ogni parte vale ${k}.`,
+      `Prendi ${N(n)} parti: ${k} × ${N(n)} = <b>${r}</b>`+(n>d?` (la frazione è più grande di 1, quindi il risultato è più grande di ${tot}: va bene!)`:''),`Il risultato è <b>${r}</b>.`],
+    trapInt:x=>x===tot*n?'Hai moltiplicato ma non hai diviso. Prima dividi per il denominatore!':(x===k?'Questa è una parte sola. Ora moltiplica per il numeratore!':null)};
+}
+
+/* ---------- espressioni ---------- */
+function genExpr(L){
+  let inn,fr,op;
+  do{
+    if(L===1){const d=rnd(3,9);fr=[[rnd(1,d-1),d],[rnd(1,d-1),d]]}
+    else{const ds=[...(L===2?pick(PAIRS1):pick(PAIRS2))].sort(()=>Math.random()-.5);fr=ds.map(d=>{let n;do{n=rnd(1,d-1)}while(gcd(n,d)!==1);return[n,d]})}
+    op=pick(['+','−']);inn=addCore(fr,[op]);
+  }while(!inn.ok);
+  const out=L===3?pick(['×',':']):'×',e=rf(L===1?9:12),r=inn.ans;
+  const ch=chainCore([r,e],[out]);
+  if(Math.max(...ch.ans)>CAP[L]||Math.max(...inn.raw)>CAP[L])return genExpr(L);
+  const st=inn.steps.map((s,i)=>i===0?`<b>Prima la parentesi.</b><br>`+s:s);
+  st.push(`<b>Ora fuori dalla parentesi:</b> ${FI(r[0],r[1],'sm')} ${out} ${F(e[0],e[1],'sm')}<br>`+ch.steps[0]);
+  st.push(...ch.steps.slice(1));
+  return{topic:'expr',kind:'frac',q:`${OP('(')}${inn.q}${OP(')')}${OP(out)}${F(...e)}`,ans:ch.ans,steps:st,
+    trap:null};
+}
+
+/* ---------- proprie, improprie, apparenti ---------- */
+function barMulti(n,d){
+  const u=Math.max(1,Math.ceil(n/d));let h='';
+  for(let i=0;i<u;i++){const f=Math.min(d,Math.max(0,n-i*d));let c='';for(let j=0;j<d;j++)c+=`<span class="${j<f?'on':''}"></span>`;
+    h+=`<div class="mrow"><span class="barnote">intero ${i+1}</span><div class="cells">${c}</div></div>`}
+  return`<div class="mbars">${h}</div>`;
+}
+const canBar=(n,d)=>d<=12&&n<=3*d;
+const KINDS=['Propria','Impropria','Apparente'];
+function genPropImp(L){
+  const r=Math.random();
+  if(L>=2&&r<.25){
+    const d=rnd(2,L===2?10:15),k=rnd(2,L===2?9:12),n=d*k;
+    return{topic:'propimp',kind:'int',ask:'Questa frazione è apparente: a quale numero intero è uguale?',q:F(n,d),ans:k,
+      steps:[`Una frazione <b>apparente</b> è un numero intero travestito: il numeratore è un multiplo del denominatore.`,`La linea di frazione vuol dire <b>diviso</b>. Fai la divisione: ${N(n)} : ${D(d)} = <b>${k}</b>`,`Quindi ${F(n,d,'sm')} = <b>${k}</b>`],
+      trapInt:x=>x===n*d?'Non moltiplicare: la linea di frazione vuol dire diviso.':null};
+  }
+  if(L===3&&r<.5){
+    const d=rnd(3,9),q=rnd(1,4),rr=rnd(1,d-1),n=d*q+rr;
+    return{topic:'propimp',kind:'int',ask:'Quanti interi completi ci sono in questa frazione impropria?',q:F(n,d),ans:q,
+      steps:[`Ogni intero è fatto di ${D(d)} parti. Dividi: ${N(n)} : ${D(d)} = <b>${q}</b> con il resto di ${rr}.`+(canBar(n,d)?barMulti(n,d):''),`Ci sono <b>${q}</b> interi completi, più ${F(rr,d,'sm')} che avanza.`],
+      trapInt:x=>x===q+1?`Quasi! L'ultimo intero non è completo: avanzano solo ${rr} parti su ${d}.`:null};
+  }
+  const t=rnd(0,2),d=L===1?rnd(2,9):rnd(3,15);let n;
+  if(t===0)n=rnd(1,d-1);else if(t===2)n=d*rnd(1,L===1?3:(L===2?6:9));else{do{n=rnd(d+1,L===1?2*d+3:4*d)}while(n%d===0)}
+  const k=n<d?0:(n%d===0?2:1),cmp=n<d?'minore del':(n===d?'uguale al':'maggiore del');
+  const st=[`Confronta: il numeratore ${N(n)} è <b>${cmp}</b> denominatore ${D(d)}.`];
+  if(n<d)st.push(`Prendi meno parti di quelle che formano un intero: la frazione vale <b>meno di 1</b>.`+(canBar(n,d)?barMulti(n,d):''),`Quindi è una frazione <b>propria</b>.`);
+  else{st.push(`La frazione vale 1 intero o di più. Ora controlla se ${N(n)} si divide esattamente per ${D(d)}: ${n} : ${d} = ${Math.floor(n/d)}`+(n%d?` con il resto di ${n%d}`:`, resto 0`)+'.'+(canBar(n,d)?barMulti(n,d):''));
+    st.push(n%d?`C'è un resto: l'ultimo intero non è completo. È una frazione <b>impropria</b>.`:`Nessun resto: è il numero intero ${n/d} travestito. È una frazione <b>apparente</b>.`)}
+  return{topic:'propimp',kind:'choice',ask:'Che tipo di frazione è?',q:F(n,d),choices:KINDS,ans:k,steps:st,
+    trapChoice:s=>s===0?'Il numeratore non è più piccolo del denominatore: non può essere propria.':(k===0?'Guarda bene: il numeratore è più piccolo del denominatore.':`Prova a fare ${n} : ${d}. C'è il resto oppure no?`)};
+}
+
+/* ---------- leggere una frazione ---------- */
+function plainBar(n,d){let c='';for(let i=0;i<d;i++)c+=`<span class="${i<n?'on':''}"></span>`;return`<div class="cells qbar">${c}</div>`}
+function kBar(n,d,k){let c='';for(let i=0;i<d;i++)c+=`<span class="${i<n?'on':''}">${k}</span>`;return`<div class="cells qbar" style="margin-top:8px">${c}</div>`}
+const STORIE=[['Luca ha mangiato i N/D di una pizza.','di pizza è rimasta'],['Sara ha già letto i N/D di un libro.','del libro deve ancora leggere'],['Marco ha speso i N/D dei suoi risparmi.','dei risparmi gli resta'],['Giulia ha colorato i N/D di un disegno.','del disegno deve ancora colorare']];
+function genLeggi(L){
+  const r=Math.random(),pr=L===1?[.25,.45]:L===2?[.15,.3]:[.1,.2];
+  if(r<pr[0]){
+    const[n,d]=rf(9,3),den=Math.random()<.5;
+    if(Math.random()<.5)return{topic:'leggi',kind:'choice',ask:`Come si chiama il numero ${den?d:n} in questa frazione?`,q:F(n,d),choices:['Numeratore','Denominatore'],ans:den?1:0,
+      steps:[`Il numero <b>sopra</b> la linea di frazione è il ${N('numeratore')}. Il numero <b>sotto</b> è il ${D('denominatore')}.`,`${den?d:n} è ${den?'sotto':'sopra'}: è il <b>${den?'denominatore':'numeratore'}</b>.`],
+      trapChoice:()=>'Guarda se il numero è sopra o sotto la linea di frazione.'};
+    return{topic:'leggi',kind:'choice',ask:`In questa frazione, che cosa indica il ${den?'denominatore '+d:'numeratore '+n}?`,q:F(n,d),choices:['In quante parti uguali ho diviso l\'intero','Quante parti prendo in considerazione'],ans:den?0:1,
+      steps:[`Il ${D('denominatore')} indica in quante parti uguali ho diviso l'intero. Il ${N('numeratore')} indica le parti prese in considerazione.`,`Quindi ${den?d:n} indica <b>${den?'in quante parti uguali ho diviso l\'intero':'quante parti prendo in considerazione'}</b>.`+plainBar(n,d)],
+      trapChoice:()=>'Ricorda: il denominatore divide, il numeratore prende.'};
+  }
+  if(r<pr[1]){
+    const d=L===1?rnd(2,8):rnd(4,12),n=rnd(1,d-1);
+    return{topic:'leggi',kind:'frac',noSimp:true,ask:'Che frazione rappresenta la parte colorata?',q:'{BOX}',barsHtml:plainBar(n,d),ans:[n,d],
+      steps:[`Conta in quante parti uguali è diviso l'intero: <b>${d}</b>. Questo è il ${D('denominatore')}.`,`Conta le parti colorate: <b>${n}</b>. Questo è il ${N('numeratore')}.`,`La frazione è ${F(n,d,'sm')}`],
+      trap:(x,y)=>eq(x,y,d-n,d)?'Hai contato le parti bianche: conta quelle colorate.':(eq(x,y,d,n)?'Hai scambiato numeratore e denominatore.':null)};
+  }
+  if(L===1){
+    const d=rnd(2,10),cose=pick(['un foglio','una torta','una pizza','un nastro','una tavoletta di cioccolato']);
+    return{topic:'leggi',kind:'frac',noSimp:true,ask:`Divido ${cose} in ${d} parti uguali. Che frazione è ciascuna parte?`,q:'{BOX}',ans:[1,d],
+      steps:[`L'intero è diviso in ${d} parti uguali: il ${D('denominatore')} è <b>${d}</b>.`,`Prendo <b>una</b> parte: il ${N('numeratore')} è 1.`,`Ogni parte è ${F(1,d,'sm')}: si chiama <b>unità frazionaria</b>.`+plainBar(1,d)],
+      trap:(x,y)=>eq(x,y,d,1)?'Hai scambiato numeratore e denominatore.':null};
+  }
+  const d=L===2?rnd(3,10):rnd(5,15);let n;do{n=rnd(1,d-1)}while(gcd(n,d)!==1);
+  if(L===3&&Math.random()<.57){
+    const s=pick(STORIE);
+    return{topic:'leggi',kind:'frac',ask:`${s[0].replace('N/D',F(n,d,'sm'))} Che frazione ${s[1]}?`,q:'{BOX}',ans:[d-n,d],
+      steps:[`L'intero è ${F(d,d,'sm')} (tutte le ${d} parti).`,`La parte che manca si chiama <b>frazione complementare</b>: ${d} − ${n} = <b>${d-n}</b> parti.`,`La risposta è ${F(d-n,d,'sm')}`+(d<=12?plainBar(n,d):'')],
+      trap:(x,y)=>eq(x,y,n,d)?'Questa è la parte già usata: cerca quella che manca.':null};
+  }
+  return{topic:'leggi',kind:'frac',ask:'Trova la frazione complementare: quella che manca per fare l\'intero.',q:`${F(n,d)}${OP('+')}{BOX}${OP('=')}<span class="int">1</span>`,ans:[d-n,d],
+    steps:[`L'intero è ${F(d,d,'sm')}. Il denominatore resta ${D(d)}.`,`Parti che mancano: ${d} − ${n} = <b>${d-n}</b>`,`La frazione complementare è ${F(d-n,d,'sm')}`+(d<=12?plainBar(n,d):'')],
+    trap:(x,y)=>eq(x,y,n,d)?'Questa è la frazione di partenza: cerca la parte che manca.':null};
+}
+
+/* ---------- frazione come quoziente ---------- */
+const fmtDec=x=>String(+x.toFixed(6)).replace('.',',');
+function genQuoz(L){
+  if(Math.random()<(L===1?.5:.4)){
+    const c=rnd(0,4);let n,d,ok,opts,why;
+    if(c===0){n=rnd(2,20);d=1;ok=''+n;opts=[ok,'1','0','Impossibile'];why=`Quando il denominatore è 1, il risultato è uguale al numeratore: ${n} : 1 = ${n}.`}
+    else if(c===1){n=rnd(2,15);d=n;ok='1';opts=['1',''+n,'0','Impossibile'];why=`Quando numeratore e denominatore sono uguali, il risultato è 1: ${n} : ${n} = 1.`}
+    else if(c===2){n=0;d=rnd(2,15);ok='0';opts=['0',''+d,'1','Impossibile'];why=`Quando il numeratore è 0, il risultato è 0: 0 : ${d} = 0.`}
+    else if(c===3){n=rnd(2,15);d=0;ok='Impossibile';opts=['Impossibile','0',''+n,'Indeterminata'];why=`Quando il denominatore è 0, la frazione è <b>impossibile</b>: non si può dividere per 0.`}
+    else{n=0;d=0;ok='Indeterminata';opts=['Indeterminata','0','1','Impossibile'];why=`Quando numeratore e denominatore sono tutti e due 0, la frazione è <b>indeterminata</b>.`}
+    opts.sort(()=>Math.random()-.5);
+    return{topic:'quoz',kind:'choice',ask:'Quanto vale questa frazione particolare?',q:`${F(n,d)}${OP('=')}${OP('?')}`,choices:opts,ans:opts.indexOf(ok),
+      steps:[`La frazione è una divisione: ${N(n)} : ${D(d)}.`,why],trapChoice:()=>'Prova a leggerla come una divisione e ripensa alle frazioni particolari.'};
+  }
+  const dens=L===1?[2,5,10]:L===2?[2,4,5,10,20,25]:[4,8,20,25,40,50];
+  const d=pick(dens);let n;do{n=L===1?rnd(1,d-1):rnd(1,L===2?d+4:2*d)}while(n%d===0);
+  const P=[10,100,1000].find(p=>p%d===0),k=P/d,num=n*k,v=num/P,s=fmtDec(v);
+  return{topic:'quoz',kind:'dec',ask:'Scrivi la frazione come numero decimale.',q:F(n,d),ans:v,ansText:s,
+    steps:[`La linea di frazione vuol dire <b>diviso</b>: ${F(n,d,'sm')} = ${n} : ${d}`,
+      k===1?`Il denominatore è già ${P}.`:`Trucco: trasforma in una frazione equivalente con denominatore ${P}. Moltiplica sopra e sotto per ${k}: ${F(n,d,'sm')} = ${F(num,P,'sm')}`,
+      `${F(num,P,'sm')} = ${num} ${P===10?'decimi':P===100?'centesimi':'millesimi'} = <b>${s}</b>`],
+    trapDec:x=>Math.abs(x-d/n)<1e-9?'Hai diviso al contrario: è numeratore diviso denominatore.':null};
+}
+
+/* ---------- frazione come operatore ---------- */
+const AV=[['Marco vuole regalare i N/D di T confetti al fratello. Quanti confetti regala?','confetti'],['In una classe ci sono T alunni. I N/D hanno un animale. Quanti alunni hanno un animale?','alunni'],['Un libro ha T pagine. Luca ne ha letto i N/D. Quante pagine ha letto?','pagine'],['Un nastro è lungo T cm. Ne taglio i N/D. Quanti cm taglio?','cm'],['Giulia ha T euro e ne spende i N/D. Quanti euro spende?','euro']];
+const INV=[['I N/D di un nastro misurano X cm. Quanto misura il nastro intero?','cm'],['Luca ha letto X pagine, cioè i N/D del libro. Quante pagine ha il libro?','pagine'],['I N/D degli alunni di una scuola, cioè X alunni, vanno in gita. Quanti sono gli alunni in tutto?','alunni'],['Giulia ha speso X euro, cioè i N/D dei suoi risparmi. Quanti euro aveva?','euro']];
+function genOper(L){
+  const r=Math.random(),pr={1:[.7,1,1],2:[.2,.6,.8],3:[0,.35,.55]}[L];
+  const inv=r>=pr[1],word=r<pr[0]?false:(inv?r>=pr[2]:true);
+  const d=Math.max(word?3:2,L===1?rnd(2,8):L===2?rnd(3,10):rnd(3,12));let n;
+  do{n=word?rnd(2,d-1):rnd(1,d-1)}while((gcd(n,d)!==1||(word&&n<2))&&d>2);
+  if(d===2)n=1;
+  const k=L===1?rnd(2,8):L===2?rnd(2,12):rnd(3,15),T=d*k,X=n*k,fr=F(n,d,'sm');
+  const st=(t,u)=>t.replace('N/D',fr).replace('T',T).replace('X',X);
+  if(!inv){
+    const tp=word?pick(AV):null,u=tp?tp[1]:'';
+    return{topic:'oper',kind:'int',ask:tp?st(tp[0]):'Quanto fa?',q:tp?`{BOX}<span class="word">${u}</span>`:`${F(n,d)}<span class="word">di</span><span>${T}</span>`,ans:X,unit:u,
+      steps:[`L'intero è ${T}. Il ${D('denominatore')} ${d} dice in quante parti uguali dividerlo: ${T} : ${d} = <b>${k}</b>`+(d<=12?kBar(n,d,k):''),
+        `Il ${N('numeratore')} ${n} dice quante parti prendere: ${k} × ${n} = <b>${X}</b>`,
+        `In una riga: (${T} : ${d}) × ${n} = <b>${X}</b> ${u}`],
+      trapInt:x=>x===T*n?'Prima dividi per il denominatore, poi moltiplica per il numeratore.':(x===k&&n>1?'Questa è una parte sola: ora moltiplica per il numeratore!':null)};
+  }
+  const tp=word?pick(INV):null,u=tp?tp[1]:'';
+  return{topic:'oper',kind:'int',ask:tp?st(tp[0]):`I ${fr} di un numero fanno ${X}. Qual è il numero?`,q:tp?`{BOX}<span class="word">${u}</span>`:`${F(n,d)}<span class="word">di</span>{BOX}${OP('=')}<span>${X}</span>`,ans:T,unit:u,
+    steps:[`${X} ${u} è la parte considerata: corrisponde a ${N(n)} parti. Trova una parte: ${X} : ${n} = <b>${k}</b>`+(d<=12?kBar(n,d,k):''),
+      `L'intero è fatto di ${D(d)} parti: ${k} × ${d} = <b>${T}</b>`,
+      `In una riga: (${X} : ${n}) × ${d} = <b>${T}</b> ${u}`],
+    trapInt:x=>x*d===X*n?'Qui conosci la parte, non l\'intero: fai (parte : numeratore) × denominatore.':(x===k&&n>1?'Questa è una parte sola: ora moltiplica per il denominatore.':null)};
+}
+
+/* ---------- frazioni equivalenti ---------- */
+function simpChain(n,d){
+  const lines=[];let a=n,b=d;
+  for(const p of [2,3,5,7,11,13])while(a%p===0&&b%p===0){lines.push(`${F(a,b,'sm')} :${p} → ${F(a/p,b/p,'sm')}`);a/=p;b/=p}
+  return lines;
+}
+const fBox=(pos,v)=>pos==='n'?`<span class="fr"><span class="n">{BOX}</span><span class="d">${v}</span></span>`:`<span class="fr"><span class="n">${v}</span><span class="d">{BOX}</span></span>`;
+function genEquiv(L){
+  const r=Math.random(),[a,b]=rf(L===1?6:(L===2?10:12));
+  if(L===3&&r<.3){
+    const yes=Math.random()<.5;let n,d;
+    if(yes){[n,d]=rf(20,7,.3)}else{const[p,q]=rf(9),k=pick([2,3,5,7]);n=p*k;d=q*k}
+    const g=gcd(n,d);
+    return{topic:'equiv',kind:'choice',ask:'Questa frazione è ridotta ai minimi termini (irriducibile)?',q:F(n,d),choices:['Sì, è irriducibile','No, si può semplificare'],ans:yes?0:1,
+      steps:[`Una frazione è irriducibile quando il M.C.D. tra numeratore e denominatore è 1.`,`Cerca un divisore comune tra ${N(n)} e ${D(d)}: prova 2, 3, 5, 7…`,yes?`Nessun numero (oltre a 1) divide tutti e due: M.C.D. = 1. È <b>irriducibile</b>.`:`${n} e ${d} si dividono tutti e due per ${g}: M.C.D. = ${g}. <b>Si può semplificare</b>: ${F(n,d,'sm')} = ${F(n/g,d/g,'sm')}`],
+      trapChoice:()=>'Prova a dividere numeratore e denominatore per 2, 3, 5 o 7.'};
+  }
+  if(L===3?r<.65:r<(L===1?.4:.5)){
+    const k=L===1?rnd(2,5):rnd(3,12),n=a*k,d=b*k,g=gcd(n,d);
+    return{topic:'equiv',kind:'frac',ask:'Semplifica: riduci la frazione ai minimi termini.',q:F(n,d),ans:[a,b],
+      steps:[`Semplificare vuol dire dividere <b>sia</b> il numeratore <b>sia</b> il denominatore per uno stesso numero.`,`In più passaggi:<br>${simpChain(n,d).join('<br>')}`,`Oppure in un passaggio solo, dividendo per il M.C.D.(${n}, ${d}) = ${g}: ${F(n,d,'sm')} :${g} → ${F(a,b,'sm')}<br>${F(a,b,'sm')} è <b>ridotta ai minimi termini</b>.`]};
+  }
+  if(L===3){
+    const k1=rnd(2,5);let k2;do{k2=rnd(2,7)}while(k2%k1===0||k1%k2===0);
+    const x=a*k1,y=b*k1,D2=b*k2,an=a*k2;
+    return{topic:'equiv',kind:'int',ask:`Trasforma ${F(x,y,'sm')} in una frazione equivalente con denominatore ${D2}.`,q:`${F(x,y)}${OP('=')}${fBox('n',D2)}`,ans:an,
+      steps:[`${D2} : ${y} non dà un numero intero. Allora prima riduco ai minimi termini ${F(x,y,'sm')}:<br>${simpChain(x,y).join('<br>')}`,
+        `Ora ${F(a,b,'sm')} = ?/${D2}: (${D2} : ${b}) × ${a} = ${k2} × ${a} = <b>${an}</b>`,`Quindi ${F(x,y,'sm')} = ${F(an,D2,'sm')}`]};
+  }
+  const k=L===1?rnd(2,5):rnd(2,9),missD=Math.random()<(L===1?.3:.5);
+  if(!missD)return{topic:'equiv',kind:'int',ask:'Trova il numero che manca per avere frazioni equivalenti.',q:`${F(a,b)}${OP('=')}${fBox('n',b*k)}`,ans:a*k,
+    steps:[`<b>Proprietà invariantiva</b>: quello che fai al denominatore, lo fai anche al numeratore.`,`Il denominatore passa da ${b} a ${b*k}: ${b*k} : ${b} = <b>${k}</b>, quindi ×${k}.`,`Numeratore: ${a} × ${k} = <b>${a*k}</b>. In una riga: (${b*k} : ${b}) × ${a} = ${a*k}`],
+    trapInt:x=>x===a+b*k-b?'Non devi sommare: devi moltiplicare sopra e sotto per lo stesso numero.':null};
+  return{topic:'equiv',kind:'int',ask:'Trova il numero che manca per avere frazioni equivalenti.',q:`${F(a,b)}${OP('=')}${fBox('d',a*k)}`,ans:b*k,
+    steps:[`<b>Proprietà invariantiva</b>: quello che fai al numeratore, lo fai anche al denominatore.`,`Il numeratore passa da ${a} a ${a*k}: ${a*k} : ${a} = <b>${k}</b>, quindi ×${k}.`,`Denominatore: ${b} × ${k} = <b>${b*k}</b>`],
+    trapInt:x=>x===b+a*k-a?'Non devi sommare: devi moltiplicare sopra e sotto per lo stesso numero.':null};
+}
+
+/* ---------- minimo comune denominatore ---------- */
+function genMcd(L){
+  const ds=[...(L===1?pick(PAIRS1):L===2?pick(PAIRS2):pick(TRIPLES))].sort(()=>Math.random()-.5);
+  const red=ds.map(d=>{let n;do{n=rnd(1,d-1)}while(gcd(n,d)!==1);return[n,d]}),m=ds.reduce(lcm);
+  const shown=red.map(([n,d])=>{if(L>1&&Math.random()<.5){const k=pick([2,3]);if(d*k<=30)return[n*k,d*k]}return[n,d]});
+  const changed=shown.some((f,i)=>f[1]!==red[i][1]),mBad=shown.map(f=>f[1]).reduce(lcm);
+  return{topic:'mcd',kind:'int',ask:'Qual è il minimo comune denominatore di queste frazioni?',
+    q:`${shown.map(f=>F(...f)).join('<span class="op">;</span>')}<span class="word">m.c.d. =</span>{BOX}`,ans:m,
+    steps:[changed?`<b>1 - Riduco le frazioni ai minimi termini:</b><br>`+shown.map((f,i)=>f[1]!==red[i][1]?`${F(...f,'sm')} → ${F(...red[i],'sm')}`:`${F(...f,'sm')} è già ridotta`).join('<br>'):`<b>1 - Riduco ai minimi termini:</b> le frazioni sono già ridotte.`,
+      `<b>2 - Scelgo come denominatore il m.c.m. dei denominatori.</b><br>`+mcmStep(ds,m,'Calcolo il m.c.m. tra'),
+      `<b>3 - Calcolo</b> (m.c.m. : denominatore) × numeratore:<br>`+red.map(([n,d])=>`(${m} : ${d}) × ${n} = ${n*m/d} → ${F(n,d,'sm')} = ${F(n*m/d,m,'sm')}`).join('<br>')+`<br>Il minimo comune denominatore è <b>${m}</b>.`],
+    trapInt:x=>changed&&x===mBad&&x!==m?'Prima devi ridurre le frazioni ai minimi termini!':(x>m&&ds.every(d=>x%d===0)?`${x} va bene come denominatore comune, ma non è il più piccolo.`:(x>0&&ds.some(d=>x%d)?`${x} non si può dividere per tutti i denominatori.`:null))};
+}
+
+/* ---------- confronto ---------- */
+const SYM=['&lt;','=','&gt;'];
+function genConf(L){
+  const W={1:[['pi',.25],['sd',.6],['sn',1]],2:[['pi',.15],['sd',.3],['sn',.5],['dd',.8],['retta',1]],3:[['sd',.1],['sn',.25],['dd',.65],['eq',.8],['retta',1]]}[L];
+  const r=Math.random(),c=W.find(w=>r<w[1])[0];
+  if(c==='retta'){
+    const d=rnd(2,L===2?6:9);let n;do{n=rnd(1,4*d-1)}while(n%d===0);
+    const q=Math.floor(n/d),ch=[0,1,2,3].map(i=>`tra ${i} e ${i+1}`);
+    return{topic:'conf',kind:'choice',ask:'Sulla retta dei numeri, tra quali numeri naturali si trova questa frazione?',q:F(n,d),choices:ch,ans:q,
+      steps:[`Fai la divisione ${n} : ${d} = ${q} con il resto di ${n%d}.`,`Quindi ${F(n,d,'sm')} è più di ${q} ma meno di ${q+1}: si trova <b>tra ${q} e ${q+1}</b>.`+(d<=9&&n<=3*d?barMulti(n,d):'')],
+      trapChoice:()=>`Dividi ${n} : ${d}: quanti interi completi ci sono?`};
+  }
+  let a,b,cc,d,st=[];
+  if(c==='pi'){[a,b]=rf(9);d=rnd(2,9);do{cc=rnd(d+1,2*d+3)}while(cc%d===0);if(Math.random()<.5)[a,b,cc,d]=[cc,d,a,b];
+    st=[`Una frazione è propria (minore di 1), l'altra è impropria (maggiore di 1).`,`La frazione propria è sempre minore della frazione impropria.`]}
+  else if(c==='sd'){d=b=rnd(3,L===1?12:20);a=rnd(1,L===1?b-1:b+5);do{cc=rnd(1,L===1?b-1:b+5)}while(cc===a);
+    st=[`Le frazioni hanno lo stesso denominatore (${D(b)}).`,`È più grande quella con il <b>numeratore maggiore</b>: confronta ${N(a)} e ${N(cc)}.`]}
+  else if(c==='sn'){a=cc=rnd(1,L===1?5:9);b=rnd(L===1?a+1:2,12);do{d=rnd(L===1?a+1:2,12)}while(d===b);
+    st=[`Le frazioni hanno lo stesso numeratore (${N(a)}).`,`È più grande quella con il <b>denominatore più piccolo</b>: l'intero è diviso in meno parti, quindi ogni parte è più grande. Confronta ${D(b)} e ${D(d)}.`]}
+  else{
+    if(c==='eq'){[a,b]=rf(6);const k=rnd(2,4);cc=a*k;d=b*k;if(Math.random()<.5)[a,b,cc,d]=[cc,d,a,b]}
+    else{let ds;do{ds=[...(L===2?pick(PAIRS1):pick(PAIRS2))].sort(()=>Math.random()-.5);
+      do{a=rnd(1,ds[0]-1)}while(gcd(a,ds[0])!==1);do{cc=rnd(1,ds[1]-1)}while(gcd(cc,ds[1])!==1);b=ds[0];d=ds[1]}while(a*d===cc*b)}
+    const m=lcm(b,d),A=a*m/b,C=cc*m/d;
+    st=[`Numeratori e denominatori diversi. <b>1 - Riduco allo stesso denominatore.</b><br>`+mcmStep(b===d?[b]:[b,d],m,'Calcolo il m.c.m. tra')+`<br>${F(a,b,'sm')} = ${F(A,m,'sm')} e ${F(cc,d,'sm')} = ${F(C,m,'sm')}`,
+      `<b>2 - Guardo il numeratore:</b> confronta ${N(A)} e ${N(C)}.`];
+  }
+  const s=a*d<cc*b?0:(a*d===cc*b?1:2);
+  st.push(`Risultato: ${F(a,b,'sm')} <b>${SYM[s]}</b> ${F(cc,d,'sm')}`);
+  return{topic:'conf',kind:'choice',ask:'Quale segno va al posto del punto di domanda?',q:`${F(a,b)}<span class="cmpq">?</span>${F(cc,d)}`,choices:['&lt; minore','= uguale','&gt; maggiore'],ans:s,steps:st,
+    trapChoice:()=>RULES.conf.l[{pi:0,sd:1,sn:2}[c]??3]};
+}
+
+const RULES={
+  leggi:{t:'Leggere una frazione',l:['Il <b>denominatore</b> indica in quante parti uguali ho diviso l\'intero. Non può essere 0.','Il <b>numeratore</b> indica le parti prese in considerazione.','L\'<b>unità frazionaria</b> rappresenta ciascuna delle parti uguali: 1/8 è un ottavo.','La <b>frazione complementare</b> è la parte che manca per completare l\'intero.'],ex:`${F(3,8,'sm')} → l'intero è diviso in 8 parti, ne considero 3. Complementare: ${F(5,8,'sm')}`},
+  quoz:{t:'La frazione come quoziente',l:['La frazione è una divisione: numeratore : denominatore.','Denominatore 1: il risultato è il numeratore.','Numeratore uguale al denominatore: il risultato è 1.','Numeratore 0: il risultato è 0.','Denominatore 0: <b>impossibile</b>. Numeratore e denominatore 0: <b>indeterminata</b>.'],ex:`${F(2,5,'sm')} = 2 : 5 = 0,4 · ${F(9,1,'sm')} = 9 · ${F(5,5,'sm')} = 1 · ${F(0,5,'sm')} = 0`},
+  oper:{t:'La frazione come operatore',l:['Divido l\'intero per il denominatore, poi moltiplico per il numeratore.','Al contrario (conosco la parte, cerco l\'intero): divido per il numeratore, poi moltiplico per il denominatore.'],ex:`${F(3,5,'sm')} di 20 → (20 : 5) × 3 = <b>12</b><br>I ${F(2,3,'sm')} di un nastro misurano 24 cm → (24 : 2) × 3 = <b>36 cm</b>`},
+  propimp:{t:'Classificazione delle frazioni',l:['<b>Propria</b>: il numeratore è minore del denominatore. Vale meno di 1.','<b>Impropria</b>: il numeratore è maggiore del denominatore. Vale più di 1.','<b>Apparente</b>: il numeratore è multiplo del denominatore. Corrisponde sempre a un numero naturale.'],ex:`${F(2,5,'sm')} propria · ${F(5,2,'sm')} impropria · ${F(10,5,'sm')} = 2 apparente`},
+  equiv:{t:'Frazioni equivalenti e semplificazione',l:['Due o più frazioni sono <b>equivalenti</b> se rappresentano lo stesso numero.','<b>Proprietà invariantiva</b>: moltiplicando o dividendo numeratore e denominatore per uno stesso numero (diverso da 0) ottengo una frazione equivalente.','<b>Semplificare</b>: divido numeratore e denominatore per uno stesso numero, in più passaggi oppure subito per il M.C.D.','Una frazione è <b>ridotta ai minimi termini</b> (irriducibile) quando il M.C.D. tra numeratore e denominatore è 1.'],ex:`${F(12,18,'sm')} :2 → ${F(6,9,'sm')} :3 → ${F(2,3,'sm')} oppure ${F(12,18,'sm')} :6 → ${F(2,3,'sm')}`},
+  mcd:{t:'Ridurre allo stesso denominatore (m.c.d.)',l:['1 - Riduco le frazioni ai minimi termini.','2 - Scelgo come denominatore il m.c.m. dei denominatori.','3 - Calcolo: (m.c.m. : denominatore) × numeratore.'],ex:`${F(5,6,'sm')} e ${F(8,18,'sm')} → ${F(5,6,'sm')} e ${F(4,9,'sm')} → m.c.m.(6, 9) = 18 → ${F(15,18,'sm')} e ${F(8,18,'sm')}`},
+  conf:{t:'Confronto tra frazioni',l:['Propria e impropria: la frazione propria è sempre minore.','Stesso denominatore: è più grande quella con il numeratore maggiore.','Stesso numeratore: è più grande quella con il denominatore più piccolo.','Numeratori e denominatori diversi: riduco allo stesso denominatore e guardo il numeratore.'],ex:`${F(2,3,'sm')} e ${F(3,4,'sm')} → m.c.m.(3, 4) = 12 → ${F(8,12,'sm')} &lt; ${F(9,12,'sm')}`}
+};
+const TOPICS={
+  leggi:{name:'Leggere una frazione',sub:'numeratore, denominatore, complementare',n:5,gen:genLeggi},
+  quoz:{name:'Frazione come quoziente',sub:'frazioni particolari e numeri decimali',n:5,gen:genQuoz},
+  oper:{name:'Frazione come operatore',sub:'problemi: (20 : 5) × 3',n:5,gen:genOper},
+  propimp:{name:'Proprie, improprie, apparenti',sub:'classificazione delle frazioni',n:5,gen:genPropImp},
+  equiv:{name:'Frazioni equivalenti',sub:'proprietà invariantiva, semplificare',n:5,gen:genEquiv},
+  mcd:{name:'Minimo comune denominatore',sub:'ridurre allo stesso denominatore',n:5,gen:genMcd},
+  conf:{name:'Confronto tra frazioni',sub:'minore, uguale o maggiore',n:5,gen:genConf},
+  mix:{name:'Verifica mista',sub:'un po\' di tutto, come in classe',n:10,gen:null}
+};
+const ASK={};
+
+/* ---------- memoria locale ---------- */
+const KEY='palestra-frazioni-v1',LKEY='palestra-frazioni-livello';
+function loadBest(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function saveBest(t,txt){try{const b=loadBest();b[t]=txt;localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}}
+let LV=2;try{const v=+localStorage.getItem(LKEY);if(v>=1&&v<=3)LV=v}catch(e){}
+
+/* ---------- home ---------- */
+function ruleHTML(k){const r=RULES[k];return`<div class="rule"><h3>${r.t}</h3><ol>${r.l.map(x=>`<li>${x}</li>`).join('')}</ol><p class="ex">Esempio: ${r.ex}</p></div>`}
+function renderHome(){
+  const best=loadBest();
+  document.querySelectorAll('.lv').forEach(b=>b.setAttribute('aria-checked',+b.dataset.l===LV));
+  $('#lvdesc').textContent=LVDESC[LV];
+  $('#topics').innerHTML=Object.entries(TOPICS).map(([k,t])=>`<button class="topic ${k==='mix'?'mix':''}" data-t="${k}"><span class="t">${t.name}</span><span class="s">${t.sub} · ${t.n} domande</span><span class="last">${best[k+'-'+LV]?'Ultima volta: '+best[k+'-'+LV]:''}</span></button>`).join('');
+  $('#rules').innerHTML=Object.keys(RULES).map(ruleHTML).join('');
+  document.querySelectorAll('.topic').forEach(b=>b.onclick=()=>start(b.dataset.t));
+}
+document.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{LV=+b.dataset.l;try{localStorage.setItem(LKEY,LV)}catch(e){}renderHome()});
+function view(id){['home','quiz','result'].forEach(v=>$('#'+v).hidden=v!==id);window.scrollTo(0,0)}
+
+/* ---------- quiz ---------- */
+let S=null;
+function makeList(t){
+  if(t!=='mix')return Array.from({length:TOPICS[t].n},()=>TOPICS[t].gen(LV));
+  const ks=['leggi','quoz','oper','oper','propimp','equiv','equiv','mcd','conf','conf'];
+  return ks.map(k=>TOPICS[k].gen(LV)).sort(()=>Math.random()-.5);
+}
+function start(t){S={t,lv:LV,list:makeList(t),i:0,res:[]};view('quiz');renderQ()}
+function bar(n,d,k){
+  let c='';for(let i=0;i<d;i++)c+=`<span class="${i<n?'on':''}">${k?k:''}</span>`;
+  return`<div class="barrow">${F(n,d,'sm')}<div><div class="cells">${c}</div>${k?`<div class="barnote">${d} parti uguali, ognuna vale ${k}</div>`:''}</div></div>`;
+}
+function renderQ(){
+  const p=S.list[S.i];S.cur={help:0,wrong:0,done:false,simpWarned:false};
+  $('#qeyebrow').textContent=`Domanda ${S.i+1} di ${S.list.length} · ${TOPICS[p.topic].name} · ${LVNAME[S.lv]}`;
+  $('#qask').innerHTML=p.ask||'';
+  const box=p.kind==='dec'?`<span class="ansbox" id="ab"><input id="in-n" class="in-n dec" inputmode="decimal" autocomplete="off" aria-label="Numero decimale"></span>`:p.kind==='int'
+    ?`<span class="ansbox" id="ab"><input id="in-n" class="in-n" inputmode="numeric" autocomplete="off" aria-label="Risultato"></span>`
+    :`<span class="ansbox" id="ab"><input id="in-n" class="in-n" inputmode="numeric" autocomplete="off" aria-label="Numeratore del risultato"><span class="bar"></span><input id="in-d" class="in-d" inputmode="numeric" autocomplete="off" aria-label="Denominatore del risultato"></span>`;
+  const isCh=p.kind==='choice';
+  $('#problem').innerHTML=isCh?p.q:(p.q.includes('{BOX}')?p.q.replace('{BOX}',box):`${p.q}${OP('=')}${box}`);
+  $('#choices').innerHTML=isCh?`<div class="chwrap" id="ab">${p.choices.map((c,i)=>`<button class="ch" data-i="${i}">${c}</button>`).join('')}</div>`:'';
+  $('#choices').hidden=!isCh;$('#go').hidden=isCh;
+  document.querySelectorAll('#ab .ch').forEach(b=>b.onclick=()=>{if(S.cur.done)return;S.cur.sel=+b.dataset.i;go()});
+  $('#bars').innerHTML=p.barsHtml||(p.bars||[]).map(b=>bar(...b)).join('');
+  $('#bars').hidden=!(p.bars||p.barsHtml);
+  $('#steps').innerHTML='';$('#feedback').hidden=true;
+  $('#go').textContent='Controlla';$('#help').disabled=false;$('#show').disabled=false;
+  $('#help').textContent=`Aiutami (passo 1 di ${p.steps.length})`;
+  $('#memrule').innerHTML=ruleHTML(p.topic);
+  $('#dots').innerHTML=S.list.map((_,i)=>`<span class="dot ${S.res[i]||''} ${i===S.i?'cur':''}"></span>`).join('');
+  document.querySelectorAll('#ab input').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
+    if(inp.id==='in-n'&&$('#in-d')&&!$('#in-d').value)$('#in-d').focus();else go()}}));
+  setTimeout(()=>$('#in-n')&&$('#in-n').focus({preventScroll:true}),50);
+}
+function fb(cls,html){const f=$('#feedback');f.className='feedback '+cls;f.innerHTML=html;f.hidden=false;f.classList.remove('pop');void f.offsetWidth;if(cls==='ok')f.classList.add('pop')}
+function addStep(){
+  const p=S.list[S.i],c=S.cur;if(c.help>=p.steps.length)return;
+  const li=document.createElement('li');li.innerHTML=`<div>${p.steps[c.help]}</div>`;$('#steps').appendChild(li);c.help++;
+  $('#help').textContent=c.help<p.steps.length?`Aiutami (passo ${c.help+1} di ${p.steps.length})`:'Aiutami';
+  $('#help').disabled=c.help>=p.steps.length;
+}
+function finish(kind){
+  const c=S.cur;c.done=true;S.res[S.i]=kind;
+  $('#ab').classList.add('solved');document.querySelectorAll('#ab input').forEach(i=>i.disabled=true);
+  const pp=S.list[S.i];document.querySelectorAll('#ab .ch').forEach(b=>{b.disabled=true;if(+b.dataset.i===pp.ans)b.classList.add('right')});
+  $('#go').hidden=false;
+  $('#help').disabled=true;$('#show').disabled=true;
+  $('#go').textContent=S.i<S.list.length-1?'Avanti →':'Vedi il risultato';$('#go').focus();
+  $('#dots').innerHTML=S.list.map((_,i)=>`<span class="dot ${S.res[i]||''} ${i===S.i?'cur':''}"></span>`).join('');
+}
+const BRAVO=['Esatto!','Giusto, bravo!','Perfetto!','Ottimo lavoro!','Sì, è proprio così!'];
+function go(){
+  const p=S.list[S.i],c=S.cur;
+  if(c.done){S.i++;if(S.i<S.list.length)renderQ();else showResult();return}
+  let ok=false,msg=null;
+  if(p.kind==='choice'){
+    if(c.sel==null){fb('warn','Clicca la risposta che secondo te è giusta.');return}
+    ok=c.sel===p.ans;
+    if(!ok){msg=p.trapChoice?p.trapChoice(c.sel):null;const b=document.querySelector(`#ab .ch[data-i="${c.sel}"]`);b.classList.add('wrongch');b.disabled=true;c.sel=null}
+  }else{
+  const vn=$('#in-n').value.trim(),vd=$('#in-d')?$('#in-d').value.trim():'';
+  if(vn===''){fb('warn','Scrivi prima il risultato nella casella.');$('#in-n').focus();return}
+  const n=parseInt(vn,10),d=vd===''?1:parseInt(vd,10);
+  if(p.kind!=='dec'&&(isNaN(n)||isNaN(d))){fb('warn','Scrivi solo numeri, per favore.');return}
+  if(p.kind==='dec'){const x=parseFloat(vn.replace(',','.'));if(isNaN(x)){fb('warn','Scrivi un numero, per esempio 0,4.');return}ok=Math.abs(x-p.ans)<1e-9;if(!ok&&p.trapDec)msg=p.trapDec(x)}
+  else if(p.kind==='int'){ok=n===p.ans;if(!ok&&p.trapInt)msg=p.trapInt(n)}
+  else{
+    if(d===0){fb('warn','Il denominatore non può essere 0.');return}
+    if(eq(n,d,p.ans[0],p.ans[1])){
+      if(gcd(n,d)!==1&&!p.noSimp){fb('warn',`Il conto è giusto! Però ${F(n,d,'sm')} si può ancora semplificare. Prova a dividere sopra e sotto per lo stesso numero.`);c.simpWarned=true;return}
+      ok=true;
+    }else msg=p.trap?p.trap(n,d):null;
+  }
+  }
+  if(ok){fb('ok',`${pick(BRAVO)} ${c.help||c.wrong||c.simpWarned?'Ce l\'hai fatta.':'Tutto da solo!'}`);finish(c.help||c.wrong?'aiuto':'solo');return}
+  c.wrong++;
+  fb('no',(msg||'Non ancora. Nessun problema: ricontrolla i conti.')+(c.help<p.steps.length?' Ti mostro un passo per aiutarti.':''));
+  addStep();
+}
+function showSol(){
+  const p=S.list[S.i];while(S.cur.help<p.steps.length)addStep();
+  if(p.kind==='choice'){}else if(p.kind==='dec')$('#in-n').value=p.ansText;else if(p.kind==='int')$('#in-n').value=p.ans;else{$('#in-n').value=p.ans[0];$('#in-d').value=p.ans[1]===1?'':p.ans[1]}
+  fb('warn','Ecco la soluzione. Leggi i passi con calma: la prossima volta ci arrivi tu.');finish('visto');
+}
+function showResult(){
+  const tot=S.list.length,solo=S.res.filter(r=>r==='solo').length,aiuto=S.res.filter(r=>r==='aiuto').length;
+  $('#reyebrow').textContent=`${TOPICS[S.t].name} · ${LVNAME[S.lv]}`;
+  $('#score').textContent=`${solo+aiuto} su ${tot}`;
+  let m;const right=solo+aiuto;
+  if(solo===tot)m=S.lv<3?'Tutte giuste e tutte da solo! Prova il livello più difficile.':'Tutte giuste e tutte da solo, al livello Difficile. Sei pronto per la verifica!';
+  else if(right===tot)m=`Tutte giuste! ${aiuto} con un aiuto. Rifallo ancora una volta e prova a usare meno aiuti.`;
+  else if(right>=tot/2)m='Buon lavoro! Guarda qui sotto le soluzioni e riprova: i numeri saranno nuovi.';
+  else m=S.lv>1?'Questo livello è impegnativo. Puoi rifarlo, oppure allenarti prima un po\' al livello più facile.':'Questo argomento va ripassato ancora un po\'. Rileggi la regola e rifai il test: migliorerai.';
+  $('#rmsg').textContent=m;
+  const lab={solo:'da solo',aiuto:'con aiuto',visto:'soluzione vista'};
+  $('#reslist').innerHTML=S.list.map((p,i)=>{const q=p.q.replace(/class="fr /g,'class="fr sm ');
+    if(p.kind==='choice')return`<li>${q} ${OP('→')} <b>${p.choices[p.ans]}</b><span class="tag ${S.res[i]}">${lab[S.res[i]]}</span></li>`;
+    const a=p.kind==='dec'?'<b>'+p.ansText+'</b>':p.kind==='int'?'<b>'+p.ans+'</b>'+(p.unit?' '+p.unit:''):showRes(p.ans[0],p.ans[1]);
+    if(p.q.startsWith('{BOX}'))return`<li><span style="flex:1 1 16rem">${p.ask}</span> ${OP('→')} ${a}<span class="tag ${S.res[i]}">${lab[S.res[i]]}</span></li>`;
+    return`<li>${q.includes('{BOX}')?q.replace('{BOX}',a):q+' '+OP('=')+' '+a}<span class="tag ${S.res[i]}">${lab[S.res[i]]}</span></li>`}).join('');
+  const d=new Date();saveBest(S.t+'-'+S.lv,`${right} su ${tot} (${solo} da solo) · ${d.getDate()}/${d.getMonth()+1}`);
+  view('result');
+}
+$('#go').onclick=go;$('#help').onclick=addStep;$('#show').onclick=showSol;
+$('#back').onclick=()=>{renderHome();view('home')};$('#home2').onclick=()=>{renderHome();view('home')};
+$('#again').onclick=()=>start(S.t);
+renderHome();
+</script>
+
+</body></html>

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: primo-avvio-benvenuto-e-domande
+expected_outcome: |
+  Primo avvio senza zaino esistente. Claude controlla la lingua del computer, risponde in italiano con un benvenuto breve
+  che spiega cosa produce (mappe + quiz + sito) e cosa mandare (materia/argomento e foto delle pagine del libro o quaderno),
+  e chiede dove creare la cartella dello zaino (e le altre domande iniziali che mancano), senza creare ancora file.

@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Classificazione dei triangoli</title>
+<link rel="stylesheet" href="geo.css">
+<style>
+.riga{position:absolute;left:36px;right:300px;display:grid;grid-template-columns:150px repeat(3,1fr);gap:12px;align-items:stretch}
+.r1{top:150px} .r2{top:470px}
+.etichetta{border-radius:16px;color:#fff;font-weight:700;font-size:18px;line-height:1.25;padding:14px;display:flex;flex-direction:column;justify-content:center;background:var(--c)}
+.etichetta small{font-size:13px;font-weight:400;margin-top:6px;opacity:.95}
+.carta{padding:10px 12px;height:306px;display:flex;flex-direction:column}
+.carta svg{display:block;width:100%;height:160px}
+.carta h3{font-size:19px;margin:6px 0 4px}
+.carta p{font-size:13.5px}
+.lato-dx{position:absolute;right:36px;top:150px;width:248px;display:flex;flex-direction:column;gap:16px}
+</style>
+<div class="pg">
+  <div class="pill">GEOMETRIA &nbsp;•&nbsp; I TRIANGOLI</div>
+  <div class="titolo"><h1>CLASSIFICAZIONE DEI TRIANGOLI</h1><p>ogni triangolo ha due nomi: uno per i lati e uno per gli angoli</p></div>
+
+  <div class="riga r1">
+    <div class="etichetta" style="--c:#2456D3">IN BASE AI LATI<small>i trattini uguali segnano i lati uguali</small></div>
+    <section class="box carta" style="--c:#2456D3;--cs:#2456D3"><div id="equi"></div><h3>Equilatero</h3><p><b>3 lati uguali</b>.<br>Anche i 3 angoli sono uguali: <b>60°</b>.</p></section>
+    <section class="box carta" style="--c:#2456D3;--cs:#2456D3"><div id="iso"></div><h3>Isoscele</h3><p><b>2 lati uguali</b> e la base diversa.<br>Gli <b>angoli alla base</b> sono uguali.</p></section>
+    <section class="box carta" style="--c:#2456D3;--cs:#2456D3"><div id="scal"></div><h3>Scaleno</h3><p><b>3 lati diversi</b>.<br>Anche i 3 angoli sono diversi.</p></section>
+  </div>
+
+  <div class="riga r2">
+    <div class="etichetta" style="--c:#C2410C">IN BASE AGLI ANGOLI<small>guarda l'angolo più grande</small></div>
+    <section class="box carta" style="--c:#C2410C;--cs:#A3360A"><div id="acu"></div><h3>Acutangolo</h3><p><b>3 angoli acuti</b>: tutti minori di 90°.</p></section>
+    <section class="box carta" style="--c:#C2410C;--cs:#A3360A"><div id="ret"></div><h3>Rettangolo</h3><p><b>1 angolo retto</b> (90°).<br>I lati: 2 <b>cateti</b> e l'<b>ipotenusa</b>.</p></section>
+    <section class="box carta" style="--c:#C2410C;--cs:#A3360A"><div id="ott"></div><h3>Ottusangolo</h3><p><b>1 angolo ottuso</b>: più grande di 90°.</p></section>
+  </div>
+
+  <div class="lato-dx">
+    <div class="regola"><strong>LA REGOLA</strong>
+      La somma dei 3 angoli interni è <b>sempre 180°</b>.<br><br>
+      Per questo un triangolo può avere <b>al massimo un</b> angolo retto o ottuso.
+    </div>
+    <div class="sapevi"><strong>LO SAPEVI?</strong>
+      Un triangolo ha <b>due nomi</b> insieme. Per esempio:<br>
+      <b>rettangolo isoscele</b>: angoli di 90°, 45° e 45°.<br>
+      <b>acutangolo equilatero</b>: tre angoli di 60°.
+    </div>
+    <section class="box" style="--c:#5AAFAA;--cs:#3E7F7B;padding:10px 14px"><h3>Un lato non può essere troppo lungo</h3>
+      <p>Ogni lato è <b>più corto</b> della somma degli altri due. Con 2 cm, 3 cm e 8 cm il triangolo non si chiude!</p></section>
+  </div>
+  <div class="fonte">Definizioni standard della scuola media: confrontale con il quaderno.</div>
+</div>
+<script src="geo.js"></script>
+<script>
+{
+  const P = G.P, F = "#EFE9FB";
+  const put = (id, pts, body) => document.getElementById(id).innerHTML = G.svg(G.fit(pts, 30), body);
+  // lati
+  let a = P(0,121), b = P(140,121), c = P(70,0);
+  put("equi", [a,b,c], G.tri(a,b,c,F) + G.ticks(a,b,1,"#2456D3") + G.ticks(b,c,1,"#2456D3") + G.ticks(c,a,1,"#2456D3")
+    + [[a,b,c],[b,c,a],[c,a,b]].map(([v,p,q]) => G.arc(v,p,q,18,"#C2410C")).join(""));
+  a = P(0,150); b = P(100,150); c = P(50,0);
+  put("iso", [a,b,c], G.tri(a,b,c,F) + G.ticks(a,c,1,"#2456D3") + G.ticks(b,c,1,"#2456D3") + G.arc(a,b,c,20,"#C2410C") + G.arc(b,a,c,20,"#C2410C")
+    + G.text(G.add(G.mid(a,b),P(0,16)),"base","#6B6B6B",13,400));
+  a = P(0,120); b = P(170,120); c = P(45,10);
+  put("scal", [a,b,c], G.tri(a,b,c,F) + G.ticks(a,b,1,"#2456D3") + G.ticks(b,c,2,"#2456D3") + G.ticks(c,a,3,"#2456D3"));
+  // angoli
+  a = P(0,120); b = P(150,120); c = P(85,0);
+  put("acu", [a,b,c], G.tri(a,b,c,F) + G.arc(a,b,c,20,"#C2410C") + G.arc(b,a,c,20,"#C2410C") + G.arc(c,a,b,20,"#C2410C"));
+  a = P(0,120); b = P(160,120); c = P(0,0);
+  put("ret", [a,b,c, P(-30,120)], G.tri(a,b,c,F) + G.right(a,b,c,16,"#C2410C")
+    + G.text(G.add(G.mid(a,b),P(0,15)),"cateto","#6B6B6B",13,400) + `<text x="-16" y="60" fill="#6B6B6B" font-size="13" text-anchor="middle" transform="rotate(-90 -16 60)">cateto</text>`
+    + G.text(G.add(G.mid(b,c),P(14,-12)),"ipotenusa","#A3360A",13,700,"start"));
+  a = P(0,100); b = P(200,100); c = P(40,38);
+  put("ott", [a,b,c], G.tri(a,b,c,F) + G.arc(c,a,b,22,"#C2410C",1,true) + G.text(G.add(c,P(18,-20)),"più di 90°","#A3360A",13,700,"start"));
+}
+</script>

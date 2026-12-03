@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: matematica-senza-materiale-proporzioni
+expected_outcome: |
+  Claude legge il CLAUDE.md dello zaino esistente, senza rifare le domande iniziali. Senza materiale usa le definizioni
+  standard di 2ª media e lo dice. Crea una o più mappe «procedura» sulle proporzioni (esempio svolto, passi numerati, colori
+  fissi) in PDF + immagine, e un quiz sulle proporzioni con spiegazioni passo passo, e li aggiunge alla materia Matematica del sito.
+context:
+  scaffold_script: place-files.sh

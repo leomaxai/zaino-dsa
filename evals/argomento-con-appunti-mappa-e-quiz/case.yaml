@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: argomento-con-appunti-mappa-e-quiz
+expected_outcome: |
+  Claude crea lo zaino in zaino-giulia (index.html con titolo «Lo zaino di Giulia», CLAUDE.md compilato), poi per
+  «Scienze: il ciclo dell'acqua» crea la mappa (HTML sorgente, PDF e immagine) e il quiz con domande prese dagli appunti,
+  adatte a una 4ª primaria, e li aggiunge alla materia Scienze del sito.
+context:
+  scaffold_script: place-files.sh

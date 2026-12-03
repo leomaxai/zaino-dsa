@@ -1,0 +1,119 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sommare le frazioni</title>
+<!-- Mappa fatta a mano nello stile delle mappe illustrate (A4 orizzontale, 1190 x 842 px).
+     ESEMPIO di mappa «procedura» (2/5 + 3/7 = 29/35): per un nuovo argomento si riscrive il contenuto mantenendo lo stile.
+     Colori fissi come nella Palestra delle Frazioni: numeratore blu, denominatore arancio; m.c.m. verde. -->
+<style>
+:root{
+  --carta:#FBF6EA; --inchiostro:#2B2B2B; --grigio:#6B6B6B; --sapevi:#EAB840;
+  --num:#2456D3; --den:#C2410C; --mcm:#1E8A5C;
+  --font:Verdana,"DejaVu Sans",Arial,sans-serif;
+}
+html,body{margin:0;background:var(--carta)}
+body{width:1190.55px;font-family:var(--font);color:var(--inchiostro)}
+.pg{position:relative;width:1190.55px;height:841.89px;overflow:hidden;background:var(--carta)}
+.pill{position:absolute;top:21px;left:50%;transform:translateX(-50%);background:#4F7FD6;color:#fff;font-weight:700;font-size:15px;
+  letter-spacing:.04em;padding:6px 22px;border-radius:20px;white-space:nowrap}
+.titolo{position:absolute;top:66px;left:36px}
+.titolo h1{margin:0;font-size:40px;line-height:1.05;letter-spacing:.01em}
+.titolo p{margin:4px 0 0;font-size:16px;color:var(--grigio)}
+.legenda{position:absolute;top:116px;right:36px;font-size:14px;display:flex;gap:18px}
+.legenda b{font-weight:700}
+.n{color:var(--num)} .d{color:var(--den)} .m{color:var(--mcm)}
+svg.schema{position:absolute;left:0;top:130px;width:1190.55px;height:460px}
+.passi{position:absolute;left:36px;right:36px;top:592px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.passo{background:#fff;border:3px solid var(--c);border-radius:18px;padding:14px 16px;box-sizing:border-box;height:162px}
+.passo h3{margin:0 0 8px;display:flex;align-items:center;gap:10px;font-size:18px;color:var(--cs)}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-size:16px;display:grid;place-items:center}
+.passo p{margin:0 0 6px;font-size:14.5px;line-height:1.38}
+.controllo{position:absolute;left:36px;top:772px;font-size:14.5px}
+.fonte{position:absolute;left:36px;bottom:12px;font-size:10px;color:var(--grigio)}
+</style>
+
+<div class="pg">
+  <div class="pill">MATEMATICA &nbsp;•&nbsp; LE FRAZIONI</div>
+  <div class="titolo"><h1>SOMMARE LE FRAZIONI</h1><p>con i denominatori diversi</p></div>
+  <div class="legenda"><span><b class="n">blu</b> = numeratore (sopra)</span><span><b class="d">arancio</b> = denominatore (sotto)</span><span><b class="m">verde</b> = m.c.m.</span></div>
+
+  <svg class="schema" viewBox="0 0 1190.55 460" font-family="Verdana, DejaVu Sans, Arial, sans-serif">
+    <defs>
+      <marker id="fd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2410C"/></marker>
+      <marker id="fm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E8A5C"/></marker>
+      <marker id="fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2456D3"/></marker>
+    </defs>
+
+    <!-- riga delle frazioni: numeratori a y=118, linea a y=138, denominatori a y=192 -->
+    <g font-size="64" font-weight="700" text-anchor="middle">
+      <text x="170" y="118" fill="#2456D3">2</text><text x="170" y="192" fill="#C2410C">5</text>
+      <text x="260" y="158" fill="#2B2B2B">+</text>
+      <text x="350" y="118" fill="#2456D3">3</text><text x="350" y="192" fill="#C2410C">7</text>
+      <text x="455" y="158" fill="#2B2B2B">=</text>
+      <text x="580" y="118" fill="#2456D3">14</text><text x="580" y="192" fill="#C2410C">35</text>
+      <text x="690" y="158" fill="#2B2B2B">+</text>
+      <text x="800" y="118" fill="#2456D3">15</text><text x="800" y="192" fill="#C2410C">35</text>
+      <text x="910" y="158" fill="#2B2B2B">=</text>
+      <text x="1040" y="118" fill="#2456D3">29</text><text x="1040" y="192" fill="#C2410C">35</text>
+    </g>
+    <g stroke="#2B2B2B" stroke-width="5" stroke-linecap="round">
+      <path d="M140 138h60M320 138h60M530 138h100M750 138h100M990 138h100"/>
+    </g>
+    <rect x="975" y="48" width="130" height="166" rx="16" fill="none" stroke="#2B2B2B" stroke-width="3" stroke-dasharray="7 6"/>
+    <text x="1040" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#2B2B2B">RISULTATO</text>
+
+    <!-- passo 2/3: moltiplicazioni sopra i nuovi numeratori -->
+    <g font-size="20" font-weight="700" text-anchor="middle">
+      <text x="580" y="40"><tspan fill="#2456D3">2</tspan><tspan fill="#2B2B2B"> × </tspan><tspan fill="#1E8A5C">7</tspan><tspan fill="#2B2B2B"> = </tspan><tspan fill="#2456D3">14</tspan></text>
+      <text x="800" y="40"><tspan fill="#2456D3">3</tspan><tspan fill="#2B2B2B"> × </tspan><tspan fill="#1E8A5C">5</tspan><tspan fill="#2B2B2B"> = </tspan><tspan fill="#2456D3">15</tspan></text>
+      <text x="1040" y="22" fill="#2456D3">14 + 15 = 29</text>
+    </g>
+    <path d="M572 50h16l-8 13zM792 50h16l-8 13zM1032 32h16l-8 13z" fill="#2456D3"/>
+
+    <!-- passo 1: dai denominatori al m.c.m. -->
+    <circle cx="260" cy="330" r="58" fill="#fff" stroke="#1E8A5C" stroke-width="5"/>
+    <text x="260" y="312" text-anchor="middle" font-size="15" font-weight="700" fill="#1E8A5C">m.c.m.</text>
+    <text x="260" y="352" text-anchor="middle" font-size="40" font-weight="700" fill="#1E8A5C">35</text>
+    <path d="M170 206 C170 250 190 280 212 298" fill="none" stroke="#C2410C" stroke-width="4" marker-end="url(#fd)"/>
+    <path d="M350 206 C350 250 330 280 308 298" fill="none" stroke="#C2410C" stroke-width="4" marker-end="url(#fd)"/>
+    <text x="96" y="425" font-size="15" fill="#2B2B2B">Multipli di <tspan fill="#C2410C" font-weight="700">5</tspan>: 5, 10, 15, 20, 25, 30, <tspan fill="#1E8A5C" font-weight="700">35</tspan></text>
+    <text x="96" y="448" font-size="15" fill="#2B2B2B">Multipli di <tspan fill="#C2410C" font-weight="700">7</tspan>: 7, 14, 21, 28, <tspan fill="#1E8A5C" font-weight="700">35</tspan></text>
+
+    <!-- dal m.c.m. ai nuovi denominatori -->
+    <path d="M318 322 C430 300 520 270 572 210" fill="none" stroke="#1E8A5C" stroke-width="4" marker-end="url(#fm)"/>
+    <path d="M318 342 C500 360 740 330 794 210" fill="none" stroke="#1E8A5C" stroke-width="4" marker-end="url(#fm)"/>
+
+    <!-- passo 2: quante volte ci sta -->
+    <g font-size="19" font-weight="700" text-anchor="middle">
+      <rect x="500" y="250" width="160" height="62" rx="31" fill="#E3F2EA" stroke="#1E8A5C" stroke-width="3"/>
+      <text x="580" y="276"><tspan fill="#1E8A5C">35</tspan><tspan fill="#2B2B2B"> : </tspan><tspan fill="#C2410C">5</tspan><tspan fill="#2B2B2B"> = </tspan><tspan fill="#1E8A5C">7</tspan></text>
+      <text x="580" y="300" font-size="14" font-weight="400" fill="#2B2B2B">il 5 ci sta 7 volte</text>
+      <rect x="720" y="368" width="160" height="62" rx="31" fill="#E3F2EA" stroke="#1E8A5C" stroke-width="3"/>
+      <text x="800" y="394"><tspan fill="#1E8A5C">35</tspan><tspan fill="#2B2B2B"> : </tspan><tspan fill="#C2410C">7</tspan><tspan fill="#2B2B2B"> = </tspan><tspan fill="#1E8A5C">5</tspan></text>
+      <text x="800" y="418" font-size="14" font-weight="400" fill="#2B2B2B">il 7 ci sta 5 volte</text>
+    </g>
+
+    <!-- la regola in una frase -->
+    <g transform="rotate(2 1030 360)">
+      <rect x="905" y="292" width="250" height="122" rx="8" fill="#EAB840"/>
+      <text x="925" y="322" font-size="15" font-weight="700" fill="#2B2B2B" letter-spacing="1">LA REGOLA</text>
+      <text font-size="14.5" fill="#2B2B2B"><tspan x="925" y="348">Prima rendo <tspan font-weight="700">uguali</tspan></tspan><tspan x="925" y="368"><tspan font-weight="700">i denominatori</tspan>, poi</tspan><tspan x="925" y="388">sommo <tspan font-weight="700">solo i numeratori</tspan>.</tspan></text>
+    </g>
+  </svg>
+
+  <div class="passi">
+    <section class="passo" style="--c:#5AAFAA;--cs:#3E7F7B"><h3><span class="num">1</span>Trova il m.c.m.</h3>
+      <p>Cerca il <b>m.c.m.</b> dei denominatori <b class="d">5</b> e <b class="d">7</b>: è <b class="m">35</b>.</p>
+      <p>Sarà il <b>nuovo denominatore</b>.</p></section>
+    <section class="passo" style="--c:#E8B54A;--cs:#A9802A"><h3><span class="num">2</span>Dividi</h3>
+      <p>Dividi il m.c.m. per ogni denominatore:</p>
+      <p><b class="m">35</b> : <b class="d">5</b> = <b class="m">7</b><br><b class="m">35</b> : <b class="d">7</b> = <b class="m">5</b></p></section>
+    <section class="passo" style="--c:#74B36F;--cs:#4D8649"><h3><span class="num">3</span>Moltiplica</h3>
+      <p>Moltiplica il <b>numeratore</b> per quel numero:</p>
+      <p><b class="n">2</b> × <b class="m">7</b> = <b class="n">14</b><br><b class="n">3</b> × <b class="m">5</b> = <b class="n">15</b></p></section>
+    <section class="passo" style="--c:#D96C8B;--cs:#A3405F"><h3><span class="num">4</span>Somma</h3>
+      <p>Somma <b>solo i numeratori</b>: <b class="n">14 + 15 = 29</b></p>
+      <p>Il denominatore <b>resta uguale</b>: <b class="d">35</b>.</p></section>
+  </div>
+  <div class="controllo">✔ Alla fine controlla se si può <b>semplificare</b>. 29/35 non si può: è il risultato! &nbsp;·&nbsp; La stessa regola vale anche per la <b>sottrazione</b>.</div>
+  <div class="fonte">Fonte: [da dove vengono le informazioni]. Segui i passi in ordine: 1, 2, 3, 4.</div>
+</div>

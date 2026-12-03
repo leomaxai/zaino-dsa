@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Criteri di congruenza dei triangoli</title>
+<link rel="stylesheet" href="geo.css">
+<style>
+.criteri{position:absolute;left:36px;right:36px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.crit{padding:12px 16px;height:418px;display:flex;flex-direction:column;gap:6px}
+.crit h2{font-size:19px}
+.sigla{font-size:46px;font-weight:700;letter-spacing:.12em;text-align:center;margin:2px 0}
+.L{color:#2456D3} .A{color:#C2410C}
+.crit svg{display:block;width:100%;height:170px}
+.crit p{font-size:14.5px}
+.legenda{font-size:12.5px;color:var(--grigio);text-align:center}
+.sotto{position:absolute;left:36px;right:36px;top:586px;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;align-items:start}
+.sotto .box{padding:12px 16px}
+.sotto svg{display:block;width:100%;height:84px}
+.simbolo{font-size:28px;font-weight:700;text-align:center;margin:6px 0}
+</style>
+<div class="pg">
+  <div class="pill">GEOMETRIA &nbsp;•&nbsp; I TRIANGOLI</div>
+  <div class="titolo"><h1>I CRITERI DI CONGRUENZA</h1><p>bastano 3 cose uguali, quelle giuste, per sapere che due triangoli sono uguali</p></div>
+  <div class="legenda" style="position:absolute;top:118px;right:36px;font-size:14px"><b class="L">L = lato</b> (trattini uguali) &nbsp;&nbsp; <b class="A">A = angolo</b> (archetti uguali)</div>
+
+  <div class="criteri">
+    <section class="box crit" style="--c:#4F7FD6;--cs:#2F57A3"><h2><span class="num">1</span>1° criterio</h2>
+      <div class="sigla"><span class="L">L</span><span class="A">A</span><span class="L">L</span></div>
+      <div id="c1"></div>
+      <p>Due triangoli sono congruenti se hanno uguali <b class="L">due lati</b> e l'<b class="A">angolo compreso</b> tra quei due lati.</p></section>
+    <section class="box crit" style="--c:#D96C8B;--cs:#A3405F"><h2><span class="num">2</span>2° criterio</h2>
+      <div class="sigla"><span class="A">A</span><span class="L">L</span><span class="A">A</span></div>
+      <div id="c2"></div>
+      <p>Due triangoli sono congruenti se hanno uguali <b class="L">un lato</b> e i <b class="A">due angoli</b> che stanno ai suoi estremi (adiacenti).</p></section>
+    <section class="box crit" style="--c:#1E8A5C;--cs:#1E6E49"><h2><span class="num">3</span>3° criterio</h2>
+      <div class="sigla"><span class="L">L</span><span class="L">L</span><span class="L">L</span></div>
+      <div id="c3"></div>
+      <p>Due triangoli sono congruenti se hanno uguali <b class="L">tutti e tre i lati</b>.</p></section>
+  </div>
+
+  <div class="sotto">
+    <div class="regola"><strong>LA REGOLA</strong>
+      <b>Congruenti</b> vuol dire che si possono <b>sovrapporre perfettamente</b>: hanno uguali tutti i lati e tutti gli angoli.
+      <div class="simbolo">ABC ≅ A'B'C'</div>
+      Il segno <b>≅</b> si legge «è congruente a».
+    </div>
+    <section class="box" style="--c:#E8B54A;--cs:#A9802A"><h3>Come ricordarli</h3>
+      <p>Conta le lettere: ogni criterio ne ha <b>3</b>.</p>
+      <p>Nel 1° l'angolo è <b>in mezzo</b> ai due lati (L<b class="A">A</b>L). Nel 2° il lato è <b>in mezzo</b> ai due angoli (A<b class="L">L</b>A).</p></section>
+    <div class="sapevi"><strong>LO SAPEVI?</strong>
+      Tre angoli uguali (AAA) <b>non bastano</b>: i triangoli hanno la stessa forma, ma uno può essere più grande!
+      <div id="aaa"></div>
+    </div>
+  </div>
+  <div class="fonte">Definizioni standard della scuola media: confrontale con il quaderno.</div>
+</div>
+<script src="geo.js"></script>
+<script>
+{
+  const P = G.P, F = "#EFE9FB", LC = "#2456D3", AC = "#C2410C";
+  const rot = (p, deg, c) => { const r = deg * Math.PI / 180, x = p.x - c.x, y = p.y - c.y;
+    return P(c.x + x * Math.cos(r) - y * Math.sin(r), c.y + x * Math.sin(r) + y * Math.cos(r)); };
+  const base = [P(0,120), P(150,120), P(45,10)];
+  // il secondo triangolo è lo stesso, girato e spostato
+  const copia = base.map(p => G.add(rot(p, -18, P(75,65)), P(205, 10)));
+  // segna: lati [[i,j,n]] con n trattini, angoli [[v,n]] con n archetti
+  function coppia(id, lati, angoli){
+    let s = "";
+    [[base, ["A","B","C"]], [copia, ["A'","B'","C'"]]].forEach(([t, nomi]) => {
+      s += G.tri(t[0], t[1], t[2], F, "#2B2B2B", 3);
+      lati.forEach(([i, j, n]) => s += G.seg(t[i], t[j], LC, 5) + G.ticks(t[i], t[j], n, LC));
+      angoli.forEach(([v, n]) => { const o = [0,1,2].filter(k => k !== v); s += G.arc(t[v], t[o[0]], t[o[1]], 22, AC, n); });
+      s += G.labels(t[0], t[1], t[2], nomi, 17, 17);
+    });
+    document.getElementById(id).innerHTML = G.svg(G.fit([...base, ...copia], 26), s);
+  }
+  coppia("c1", [[0,1,1],[0,2,2]], [[0,1]]);
+  coppia("c2", [[0,1,1]], [[0,1],[1,2]]);
+  coppia("c3", [[0,1,1],[1,2,2],[2,0,3]], []);
+  // AAA: stessa forma, grandezza diversa
+  const pic = [P(0,60), P(75,60), P(22,5)], gra = [P(110,90), P(260,90), P(154,-20)];
+  let s = "";
+  [pic, gra].forEach(t => { s += G.tri(t[0], t[1], t[2], F, "#2B2B2B", 2.5);
+    [[0,1,2,1],[1,0,2,2],[2,0,1,3]].forEach(([v,p,q,n]) => s += G.arc(t[v], t[p], t[q], 14, AC, n)); });
+  document.getElementById("aaa").innerHTML = G.svg(G.fit([...pic, ...gra], 8), s);
+}
+</script>
